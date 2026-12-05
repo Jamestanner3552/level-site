@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Level Websites</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Level builds websites for electricians, HVAC, landscapers and other contractors across Los Angeles and Ventura County.">
-<meta property="og:title" content="Level. Websites for contractors.">
-<meta property="og:description" content="We rebuild contractor websites so customers can find you, trust you and call you.">
+<meta name="description" content="Level redesigns websites for local businesses across Los Angeles and Ventura County.">
+<meta property="og:title" content="Level. Website redesigns for local businesses.">
+<meta property="og:description" content="We rebuild business websites so customers can find you, trust you and reach you.">
 <meta property="og:image" content="powersmart-desktop.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: work-first single column on graphite. Oversized expanded type, hairline structure, one moving part (the level). */
+/* Layout: work-first single column on graphite. Oversized expanded type, hairline structure, before-and-after slider as the proof. */
 :root{
   --bg:#0c0f12;
   --bg-2:#11151a;
@@ -54,7 +54,7 @@ p{margin:0}
 .top.scrolled{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom-color:var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:650 21px/1 var(--display);font-stretch:120%;letter-spacing:-.02em}
-.brand svg{width:34px;height:16px;flex:none;overflow:visible}
+.brand svg{width:30px;height:28px;flex:none}
 .nav{display:flex;align-items:center;gap:34px}
 .nav a{text-decoration:none;color:var(--muted);font-size:15px;transition:color .25s}
 .nav a:hover{color:var(--fg)}
@@ -91,15 +91,13 @@ p{margin:0}
 @media (prefers-reduced-motion:reduce){.hero h1 .ln > span,.fade{animation:none;transform:none;opacity:1}}
 
 /* the level */
-.level-wrap{margin-top:clamp(64px,8vw,104px)}
-.level{position:relative;height:72px;border-radius:999px;border:1px solid var(--line-2);background:linear-gradient(180deg,#141a20 0%,#0e1216 100%);overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),inset 0 -12px 24px rgba(0,0,0,.35)}
-.level::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.05),transparent 45%);pointer-events:none}
-.ticks span{position:absolute;top:18px;bottom:18px;width:1px;background:var(--line-2)}
-.ticks .c{background:color-mix(in srgb,var(--accent) 60%,var(--line-2))}
-.bubble{position:absolute;top:50%;left:50%;width:116px;height:34px;margin:-17px 0 0 -58px;border-radius:999px;background:radial-gradient(120% 150% at 35% 20%,#fff6d6 0%,var(--accent) 42%,#a88331 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 0 44px rgba(232,196,104,.32);will-change:transform}
-.level-cap{margin-top:16px;display:flex;justify-content:space-between;gap:16px;color:var(--faint);font-size:14px;font-variant-numeric:tabular-nums}
-.level-cap .on{color:var(--accent)}
-@media (max-width:600px){.level{height:56px}.ticks span{top:14px;bottom:14px}.bubble{width:84px;height:26px;margin:-13px 0 0 -42px}}
+
+.facts{margin:clamp(64px,8vw,104px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.facts div{padding:22px 24px 0 0}
+.facts div + div{padding-left:24px;border-left:1px solid var(--line)}
+.facts dt{color:var(--faint);font-size:13px}
+.facts dd{margin:6px 0 0;font-size:16px}
+@media (max-width:700px){.facts{grid-template-columns:1fr}.facts div,.facts div + div{padding:16px 0;border-left:0;border-bottom:1px solid var(--line)}}
 
 /* ---------- section scaffolding ---------- */
 section{scroll-margin-top:88px}
@@ -243,7 +241,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#" aria-label="Level, back to top">
-      <svg viewBox="0 0 34 16" aria-hidden="true"><rect x="1" y="1" width="32" height="14" rx="7" fill="none" stroke="#e8c468" stroke-width="1.6"/><circle id="mini" cx="17" cy="8" r="3.4" fill="#e8c468"/></svg>
+      <svg viewBox="0 0 60 56" aria-hidden="true"><rect x="4" y="16" width="34" height="34" rx="9" fill="none" stroke="#5d6873" stroke-width="3.5"/><rect x="22" y="6" width="34" height="34" rx="9" fill="#e8c468"/></svg>
       Level
     </a>
     <nav class="nav" aria-label="Main">
@@ -259,23 +257,24 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 <main>
   <section class="hero">
     <div class="wrap">
-      <p class="kicker fade"><i></i>Websites for contractors in LA and Ventura County</p>
+      <p class="kicker fade"><i></i>Website redesigns for local businesses in LA and Ventura County</p>
       <h1 aria-label="Your work is solid. Your website should be too.">
         <span class="ln" aria-hidden="true"><span>Your work</span></span>
         <span class="ln" aria-hidden="true"><span>is solid.</span></span>
         <span class="ln" aria-hidden="true"><span class="dim">Your site should be too.</span></span>
       </h1>
       <div class="hero-foot fade">
-        <p class="lede">Level rebuilds websites for <b>electricians, HVAC, landscapers and other trades.</b> Fast on every phone, your real reviews up front, and every lead sent straight to you.</p>
+        <p class="lede">Level rebuilds websites for <b>local businesses of every kind,</b> from contractors to shops, studios and restaurants. Fast on every phone, your real reviews up front, and every inquiry sent straight to you.</p>
         <div class="actions">
           <a class="btn btn-solid" href="#contact"><span class="dot"></span>Get a free look</a>
           <a class="btn btn-ghost" href="#work">See the work</a>
         </div>
       </div>
-      <div class="level-wrap fade" aria-hidden="true">
-        <div class="level" id="level"><div class="ticks" id="ticks"></div><div class="bubble" id="bubble"></div></div>
-        <div class="level-cap"><span>Built level. Checked on every screen.</span><span id="deg">0.0&deg;</span></div>
-      </div>
+      <dl class="facts fade">
+        <div><dt>First look</dt><dd>Free, before you pay anything</dd></div>
+        <div><dt>New site</dt><dd>Ready to review in about a week</dd></div>
+        <div><dt>Ownership</dt><dd>Your site, your domain, your email</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -289,7 +288,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
       <article class="case">
         <div class="case-meta">
           <dl><dt>Client</dt><dd>PowerSmart Electric, Inc.</dd></dl>
-          <dl><dt>Trade</dt><dd>Licensed electrical contractor</dd></dl>
+          <dl><dt>Industry</dt><dd>Licensed electrical contractor</dd></dl>
           <dl><dt>Location</dt><dd>Ventura, CA</dd></dl>
           <dl><dt>Scope</dt><dd>Full rebuild, hiring page, listings</dd></dl>
         </div>
@@ -356,13 +355,13 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
     <div class="wrap">
       <div class="sec-head">
         <h2>On every Level site</h2>
-        <p>Built around how customers actually hire a contractor: on a phone, in a hurry, reading reviews.</p>
+        <p>Built around how people actually choose a business: on a phone, in a hurry, reading reviews.</p>
       </div>
       <div class="incl">
         <div class="incl-item"><h3>Phone first</h3><p>Most customers find you on their phone, so that's where we design first and test hardest.</p></div>
         <div class="incl-item"><h3>One tap to call</h3><p>Your number stays on screen everywhere, so nobody has to hunt for it.</p></div>
         <div class="incl-item"><h3>Your reviews, up front</h3><p>We pull your best reviews from Google, Yelp and Angi and put them where new customers see them.</p></div>
-        <div class="incl-item"><h3>Leads straight to you</h3><p>Estimate requests land in your email with the job, the town and a callback number.</p></div>
+        <div class="incl-item"><h3>Inquiries straight to you</h3><p>Quote requests and questions land in your email with everything you need to call back.</p></div>
         <div class="incl-item"><h3>A hiring page</h3><p>Applicants drop in a resume and it goes to your inbox. No job boards to check.</p></div>
         <div class="incl-item"><h3>Listings that match</h3><p>We fix your Google listing and the rest so hours, phone and services line up everywhere.</p></div>
       </div>
@@ -376,7 +375,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
         <p>You see the finished site before you pay for anything. Most of it happens without you lifting a finger.</p>
       </div>
       <ol class="steps">
-        <li><h3>We take a look</h3><p>We review your current site and Google listing and tell you what's costing you calls.</p><p class="when">Free</p></li>
+        <li><h3>We take a look</h3><p>We review your current site and Google listing and tell you what's costing you customers.</p><p class="when">Free</p></li>
         <li><h3>You see the new site</h3><p>We build it and text you a link. Open it on your phone and decide.</p><p class="when">About a week</p></li>
         <li><h3>We switch it over</h3><p>We move it onto your web address. Your email keeps working the whole time.</p><p class="when">One morning</p></li>
         <li><h3>We keep it level</h3><p>A small monthly plan covers updates, new reviews, hiring posts and listing fixes.</p><p class="when">Monthly</p></li>
@@ -388,9 +387,9 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
     <div class="wrap founder">
       <h2>Straight to the top.</h2>
       <div class="note">
-        <p>Our founder spends every week on job sites and in front of contractors, and kept seeing the same thing: <strong>great shops with websites that made them look small.</strong></p>
+        <p>Our founder works with local business owners every week and kept seeing the same thing: <strong>great businesses with websites that made them look small.</strong></p>
         <p>Level fixes that. No account managers, no call center, no contract you can't get out of. You message the CEO directly and it gets done.</p>
-        <div class="sig"><span class="av" aria-hidden="true"><svg viewBox="0 0 34 16" width="26" height="12"><rect x="1" y="1" width="32" height="14" rx="7" fill="none" stroke="#e8c468" stroke-width="1.8"/><circle cx="17" cy="8" r="3.4" fill="#e8c468"/></svg></span><span><b>Level</b>Websites for contractors</span></div>
+        <div class="sig"><span class="av" aria-hidden="true"><svg viewBox="0 0 60 56" width="24" height="22"><rect x="4" y="16" width="34" height="34" rx="9" fill="none" stroke="#5d6873" stroke-width="3.5"/><rect x="22" y="6" width="34" height="34" rx="9" fill="#e8c468"/></svg></span><span><b>Level</b>Website redesigns for local businesses</span></div>
       </div>
     </div>
   </section>
@@ -405,7 +404,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
         <details><summary>Will my business email keep working?<span class="pm"></span></summary><div class="ans">Yes. When we point your web address at the new site, we only change the settings for the website. Your email stays exactly where it is.</div></details>
         <details><summary>Who owns the website?<span class="pm"></span></summary><div class="ans">You do. The site, your domain and the hosting account are in your name. We're added as a helper so we can make updates.</div></details>
         <details><summary>I already pay GoDaddy or Wix. What happens to that?<span class="pm"></span></summary><div class="ans">You keep your domain and your email. Once the new site is live, you can cancel the website builder plan you no longer need.</div></details>
-        <details><summary>Do I have to write anything or take photos?<span class="pm"></span></summary><div class="ans">No. We write the site from what's already online about you and one short phone call. If you have job photos, send them over and we'll add them.</div></details>
+        <details><summary>Do I have to write anything or take photos?<span class="pm"></span></summary><div class="ans">No. We write the site from what's already online about you and one short phone call. If you have photos of your work, send them over and we'll add them.</div></details>
         <details><summary>How much does it cost?<span class="pm"></span></summary><div class="ans">It depends on your site. We'll give you a price after a quick look at your current site and what you pay for it now. Seeing a new version costs nothing.</div></details>
       </div>
     </div>
@@ -469,16 +468,13 @@ if (!still && window.Lenis) {
   } catch (_) { lenis = null; }
 }
 
-// header state, header bubble = scroll progress (it reaches center at the bottom)
+// header state
 const top_ = document.getElementById("top");
-const mini = document.getElementById("mini");
 const stage = document.getElementById("stage");
 const desk = stage.querySelector(".desk"), phone = stage.querySelector(".phone");
 function onScroll() {
-  const y = scrollY, max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const y = scrollY;
   top_.classList.toggle("scrolled", y > 10);
-  const p = Math.min(1, y / max);
-  mini.setAttribute("cx", (8 + 9 * p).toFixed(2));
   if (!still) {
     const r = stage.getBoundingClientRect();
     const k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
@@ -500,33 +496,6 @@ const ba = document.getElementById("ba"), baRange = document.getElementById("ba-
 const setPos = v => { ba.style.setProperty("--pos", v + "%"); baRange.value = v; };
 baRange.addEventListener("input", () => setPos(baRange.value));
 
-// the level
-const level = document.getElementById("level"), bubble = document.getElementById("bubble"), ticks = document.getElementById("ticks"), deg = document.getElementById("deg");
-[-3,-2,-1,1,2,3].forEach(i => {
-  const s = document.createElement("span");
-  if (Math.abs(i) === 1) s.className = "c";
-  s.style.left = `calc(50% + ${Math.sign(i) * [0, 68, 160, 252][Math.abs(i)]}px)`;
-  ticks.appendChild(s);
-});
-if (!still) {
-  let x = -Math.min(level.clientWidth * 0.38, 420), v = 0, target = 0, last = null;
-  addEventListener("pointermove", e => {
-    const r = level.getBoundingClientRect();
-    if (e.pointerType !== "mouse" || e.clientY < r.top - 300 || e.clientY > r.bottom + 180) { target = 0; return; }
-    const off = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
-    target = Math.max(-1, Math.min(1, off)) * Math.min(r.width / 2 - 70, 110);
-  }, { passive: true });
-  document.addEventListener("pointerleave", () => target = 0);
-  const step = () => {
-    v += (target - x) * 0.016; v *= 0.885; x += v;
-    bubble.style.transform = `translateX(${x.toFixed(2)}px)`;
-    const d = Math.abs(x) < 0.6 ? "0.0" : (x / 60).toFixed(1);
-    if (d !== last) { deg.textContent = (d === "-0.0" ? "0.0" : d) + "°"; deg.classList.toggle("on", d === "0.0"); last = d; }
-    requestAnimationFrame(step);
-  };
-  bubble.style.transform = `translateX(${x}px)`;
-  setTimeout(() => requestAnimationFrame(step), 700);
-} else deg.classList.add("on");
 onScroll();
 
 // phone number
