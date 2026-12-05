@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Level Websites</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Level redesigns websites for local businesses across Los Angeles and Ventura County.">
-<meta property="og:title" content="Level. Website redesigns for local businesses.">
+<meta name="description" content="Level redesigns websites for businesses everywhere. Book a Zoom call and see a new version of your site for free.">
+<meta property="og:title" content="Level. Website redesigns for businesses everywhere.">
 <meta property="og:description" content="We rebuild business websites so customers can find you, trust you and reach you.">
 <meta property="og:image" content="powersmart-desktop.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -16,16 +16,23 @@
 <style>
 /* Layout: work-first single column on graphite. Oversized expanded type, hairline structure, before-and-after slider as the proof. */
 :root{
-  --bg:#0c0f12;
-  --bg-2:#11151a;
-  --surface:#151a20;
-  --line:#222a32;
-  --line-2:#2e3842;
-  --fg:#eef1f3;
-  --muted:#8e99a3;
-  --faint:#5d6873;
-  --accent:#e8c468;
-  --accent-ink:#191304;
+  --bg:#0e0d0c;
+  --bg-2:#141311;
+  --surface:#1a1816;
+  --line:#26231f;
+  --line-2:#332f2a;
+  --fg:#f2ede6;
+  --muted:#a39b90;
+  --faint:#6e675e;
+  --accent:#d8c3a0;
+  --accent-ink:#1a150d;
+  --accent-hi:#e6d5b8;
+  --glow:rgba(216,195,160,.10);
+  --stage-a:#1a1816;
+  --stage-b:#121110;
+  --field-hover:#4a443c;
+  --field-focus:#12110f;
+  --veil:rgba(14,13,12,.78);
   --display:"Archivo","Helvetica Neue",Arial,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --max:1200px;
@@ -54,14 +61,14 @@ p{margin:0}
 .top.scrolled{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom-color:var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:72px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:650 21px/1 var(--display);font-stretch:120%;letter-spacing:-.02em}
-.brand svg{width:30px;height:28px;flex:none}
+.brand svg{width:28px;height:28px;flex:none}
 .nav{display:flex;align-items:center;gap:34px}
 .nav a{text-decoration:none;color:var(--muted);font-size:15px;transition:color .25s}
 .nav a:hover{color:var(--fg)}
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 26px;border-radius:999px;font:500 15px/1 var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;overflow:hidden;transition:background .3s var(--ease),color .3s,border-color .3s,transform .3s var(--ease)}
 .btn:active{transform:scale(.98)}
 .btn-solid{background:var(--accent);color:var(--accent-ink)}
-.btn-solid:hover{background:#f1d283}
+.btn-solid:hover{background:var(--accent-hi)}
 .btn-ghost{border-color:var(--line-2);color:var(--fg)}
 .btn-ghost:hover{border-color:var(--fg)}
 .btn .dot{width:6px;height:6px;border-radius:50%;background:currentColor;transition:transform .3s var(--ease)}
@@ -114,7 +121,7 @@ section{scroll-margin-top:88px}
 .case-meta dd{margin:6px 0 0;font-size:16px}
 .case-meta dl{margin:0}
 @media (max-width:760px){.case-meta{grid-template-columns:1fr 1fr;row-gap:22px}}
-.stage{position:relative;margin-top:40px;border-radius:28px;background:radial-gradient(80% 90% at 70% 10%,rgba(232,196,104,.10),transparent 60%),linear-gradient(180deg,#141a21,#0f1318);border:1px solid var(--line);padding:clamp(18px,5vw,72px) clamp(18px,5vw,72px) 0;overflow:hidden;clip-path:inset(6% 4% 0 4% round 28px);transition:clip-path 1.4s var(--ease)}
+.stage{position:relative;margin-top:40px;border-radius:28px;background:radial-gradient(80% 90% at 70% 10%,var(--glow),transparent 60%),linear-gradient(180deg,var(--stage-a),var(--stage-b));border:1px solid var(--line);padding:clamp(18px,5vw,72px) clamp(18px,5vw,72px) 0;overflow:hidden;clip-path:inset(6% 4% 0 4% round 28px);transition:clip-path 1.4s var(--ease)}
 .stage.in{clip-path:inset(0 0 0 0 round 28px)}
 @media (prefers-reduced-motion:reduce){.stage{clip-path:none;transition:none}}
 .stage .desk{display:block;width:calc(100% - clamp(60px,13vw,190px));height:auto;border-radius:12px 12px 0 0;border:1px solid var(--line-2);border-bottom:0;box-shadow:0 40px 80px -30px rgba(0,0,0,.7);transform:translateY(var(--py,0px));transition:transform .2s linear}
@@ -149,7 +156,7 @@ section{scroll-margin-top:88px}
 .ba .knob{position:absolute;top:50%;left:var(--pos);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);pointer-events:none;transition:transform .25s var(--ease)}
 .ba:hover .knob{transform:scale(1.06)}
 .ba .knob svg{width:22px;height:22px}
-.ba .tag{position:absolute;top:16px;padding:7px 12px;border-radius:999px;font:500 13px/1 var(--body);background:rgba(12,15,18,.78);color:var(--fg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none}
+.ba .tag{position:absolute;top:16px;padding:7px 12px;border-radius:999px;font:500 13px/1 var(--body);background:var(--veil);color:var(--fg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none}
 .ba .tag.l{left:16px}.ba .tag.r{right:16px}
 .ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .ba:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:4px}
@@ -204,7 +211,7 @@ section{scroll-margin-top:88px}
 @media (max-width:860px){.faq-grid{grid-template-columns:1fr;gap:28px}}
 
 /* ---------- contact ---------- */
-.contact{margin-top:clamp(110px,14vw,180px);border-radius:32px;border:1px solid var(--line);background:radial-gradient(70% 100% at 100% 0%,rgba(232,196,104,.13),transparent 60%),var(--bg-2);padding:clamp(28px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(36px,6vw,80px)}
+.contact{margin-top:clamp(110px,14vw,180px);border-radius:32px;border:1px solid var(--line);background:radial-gradient(70% 100% at 100% 0%,var(--glow),transparent 60%),var(--bg-2);padding:clamp(28px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(36px,6vw,80px)}
 .contact h2{font-size:clamp(38px,5.2vw,72px)}
 .contact .sub{margin-top:22px;color:var(--muted);max-width:26em;font-size:18px}
 .reach{margin-top:40px;display:grid;gap:6px;color:var(--faint);font-size:14px}
@@ -212,13 +219,16 @@ section{scroll-margin-top:88px}
 form{display:grid;gap:14px;align-content:start}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 label{display:grid;gap:7px;font-size:14px;color:var(--muted)}
-input{width:100%;height:54px;padding:0 18px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg);color:var(--fg);font:400 16px/1 var(--body);transition:border-color .25s,background .25s}
+input,select{width:100%;height:54px;padding:0 18px;border-radius:14px;border:1px solid var(--line-2);background:var(--bg);color:var(--fg);font:400 16px/1 var(--body);transition:border-color .25s,background .25s}
 input::placeholder{color:var(--faint)}
-input:hover{border-color:#3b4651}
-input:focus{outline:none;border-color:var(--accent);background:#0e1215}
+input:hover,select:hover{border-color:var(--field-hover)}
+input:focus,select:focus{outline:none;border-color:var(--accent);background-color:var(--field-focus)}
 .err{color:#f2a7a7;font-size:14px}
 .err:empty{display:none}
 form .btn{margin-top:6px;width:100%;height:56px;font-size:16px}
+select{appearance:none;-webkit-appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 17px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.ways{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ways li{padding:8px 14px;border-radius:999px;border:1px solid var(--line-2);color:var(--fg);font-size:14px}
 .fine{color:var(--faint);font-size:13px;text-align:center}
 .done{display:grid;gap:12px;align-content:center;min-height:100%}
 .done h3{font-size:34px}
@@ -241,7 +251,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#" aria-label="Level, back to top">
-      <svg viewBox="0 0 60 56" aria-hidden="true"><rect x="4" y="16" width="34" height="34" rx="9" fill="none" stroke="#5d6873" stroke-width="3.5"/><rect x="22" y="6" width="34" height="34" rx="9" fill="#e8c468"/></svg>
+      <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M40 12.68A20 20 0 1 1 20 12.68" fill="none" stroke-width="5.5" stroke-linecap="round" style="stroke:var(--accent)"/><path d="M27.5 8.4 22.6 19.2 16 9.6Z" style="fill:var(--accent)"/><circle cx="30" cy="30" r="6" style="fill:var(--accent)"/></svg>
       Level
     </a>
     <nav class="nav" aria-label="Main">
@@ -249,7 +259,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
       <a href="#process">Process</a>
       <a href="#about">About</a>
       <a href="#questions">Questions</a>
-      <a class="btn btn-solid" href="#contact">Get a free look</a>
+      <a class="btn btn-solid" href="#contact">Book a call</a>
     </nav>
   </div>
 </header>
@@ -257,14 +267,14 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 <main>
   <section class="hero">
     <div class="wrap">
-      <p class="kicker fade"><i></i>Website redesigns for local businesses in LA and Ventura County</p>
+      <p class="kicker fade"><i></i>Website redesigns for businesses, wherever you are</p>
       <h1 aria-label="Your work is solid. Your website should be too.">
         <span class="ln" aria-hidden="true"><span>Your work</span></span>
         <span class="ln" aria-hidden="true"><span>is solid.</span></span>
         <span class="ln" aria-hidden="true"><span class="dim">Your site should be too.</span></span>
       </h1>
       <div class="hero-foot fade">
-        <p class="lede">Level rebuilds websites for <b>local businesses of every kind,</b> from contractors to shops, studios and restaurants. Fast on every phone, your real reviews up front, and every inquiry sent straight to you.</p>
+        <p class="lede">Level rebuilds websites for <b>businesses of every kind,</b> from contractors to shops, studios and restaurants. Fast on every phone, your real reviews up front, and every inquiry sent straight to you.</p>
         <div class="actions">
           <a class="btn btn-solid" href="#contact"><span class="dot"></span>Get a free look</a>
           <a class="btn btn-ghost" href="#work">See the work</a>
@@ -387,9 +397,9 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
     <div class="wrap founder">
       <h2>Straight to the top.</h2>
       <div class="note">
-        <p>Our founder works with local business owners every week and kept seeing the same thing: <strong>great businesses with websites that made them look small.</strong></p>
+        <p>Our founder works with business owners every week and kept seeing the same thing: <strong>great businesses with websites that made them look small.</strong></p>
         <p>Level fixes that. No account managers, no call center, no contract you can't get out of. You message the CEO directly and it gets done.</p>
-        <div class="sig"><span class="av" aria-hidden="true"><svg viewBox="0 0 60 56" width="24" height="22"><rect x="4" y="16" width="34" height="34" rx="9" fill="none" stroke="#5d6873" stroke-width="3.5"/><rect x="22" y="6" width="34" height="34" rx="9" fill="#e8c468"/></svg></span><span><b>Level</b>Website redesigns for local businesses</span></div>
+        <div class="sig"><span class="av" aria-hidden="true"><svg viewBox="0 0 60 60" width="24" height="24"><path d="M40 12.68A20 20 0 1 1 20 12.68" fill="none" stroke-width="5.5" stroke-linecap="round" style="stroke:var(--accent)"/><path d="M27.5 8.4 22.6 19.2 16 9.6Z" style="fill:var(--accent)"/><circle cx="30" cy="30" r="6" style="fill:var(--accent)"/></svg></span><span><b>Level</b>Website redesigns for local businesses</span></div>
       </div>
     </div>
   </section>
@@ -398,9 +408,10 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
     <div class="wrap faq-grid">
       <div class="side">
         <h2>Questions</h2>
-        <p>Something else on your mind? Just text.</p>
+        <p>Something else on your mind? Ask on a Zoom call or send us a message.</p>
       </div>
       <div class="faq">
+        <details><summary>Can we talk it over before deciding?<span class="pm"></span></summary><div class="ans">Yes. Book a Zoom call, a phone call or, if you're nearby, an in-person meeting. Pick what suits you in the form below and we'll set a time. We work with businesses anywhere, so it's usually Zoom.</div></details>
         <details><summary>Will my business email keep working?<span class="pm"></span></summary><div class="ans">Yes. When we point your web address at the new site, we only change the settings for the website. Your email stays exactly where it is.</div></details>
         <details><summary>Who owns the website?<span class="pm"></span></summary><div class="ans">You do. The site, your domain and the hosting account are in your name. We're added as a helper so we can make updates.</div></details>
         <details><summary>I already pay GoDaddy or Wix. What happens to that?<span class="pm"></span></summary><div class="ans">You keep your domain and your email. Once the new site is live, you can cancel the website builder plan you no longer need.</div></details>
@@ -414,24 +425,29 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
     <div class="wrap">
       <div class="contact">
         <div>
-          <h2>Get a free look at your site.</h2>
-          <p class="sub">Tell us who you are. We'll check your site and Google listing, then call you with what we'd fix.</p>
+          <h2>Book a call. Get a free look at your site.</h2>
+          <p class="sub">Tell us who you are and how you'd like to meet. We'll check your site and Google listing first, then walk you through what we'd fix on a Zoom call, a phone call or in person.</p>
+          <ul class="ways"><li>Zoom call</li><li>Phone call</li><li>In person, when we're nearby</li></ul>
           <div class="reach">Or message the team directly<a id="phone" href="sms:+18053968084">(805) 396-8084</a><a id="email" href="mailto:levelsitesco@gmail.com">levelsitesco@gmail.com</a></div>
         </div>
         <div id="form-wrap">
           <!-- Netlify form: contact -->
-          <form name="contact" method="POST" data-netlify="true" netlify-honeypot="company_url" id="contact-form" novalidate>
+<form name="contact" method="POST" data-netlify="true" netlify-honeypot="company_url" id="contact-form" novalidate>
             <input type="hidden" name="form-name" value="contact">
             <p class="hp"><label>Leave blank <input name="company_url" tabindex="-1" autocomplete="off"></label></p>
             <div class="row">
               <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
-              <label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+              <label for="f-phone">Phone or email<input id="f-phone" name="phone" autocomplete="email" required></label>
             </div>
             <label for="f-biz">Business name<input id="f-biz" name="business" autocomplete="organization" required></label>
             <label for="f-site">Current website, if you have one<input id="f-site" name="website" inputmode="url" autocapitalize="off" placeholder="yourbusiness.com"></label>
+            <div class="row">
+              <label for="f-meet">How should we meet?<select id="f-meet" name="meeting"><option>Zoom call</option><option>Phone call</option><option>In person</option></select></label>
+              <label for="f-when">Best days or times<input id="f-when" name="best_time" placeholder="Weekday mornings"></label>
+            </div>
             <p class="err" id="f-err" role="alert"></p>
-            <button class="btn btn-solid" type="submit"><span class="dot"></span>Get my free look</button>
-            <p class="fine">No cost, no obligation. We'll call within one business day.</p>
+            <button class="btn btn-solid" type="submit"><span class="dot"></span>Book my free look</button>
+            <p class="fine">No cost, no obligation. We'll reply within one business day to set a time.</p>
           </form>
         </div>
       </div>
@@ -441,7 +457,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 
 <footer>
   <div class="wrap foot-row">
-    <span>&copy; 2026 Level. Los Angeles and Ventura County.</span>
+    <span>&copy; 2026 Level. Working with businesses worldwide.</span>
     <nav aria-label="Footer"><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
   </div>
   <div class="giant" aria-hidden="true">Level</div>
@@ -512,17 +528,17 @@ form.addEventListener("input", () => err.textContent = "");
 form.addEventListener("submit", e => {
   e.preventDefault();
   const fd = new FormData(form);
-  const need = [["name","your name"],["phone","a phone number"],["business","your business name"]];
+  const need = [["name","your name"],["phone","a phone number or email"],["business","your business name"]];
   const miss = need.find(([k]) => !String(fd.get(k) || "").trim());
   if (miss) { err.textContent = `Add ${miss[1]} so we can reach you.`; form.elements[miss[0]].focus(); return; }
-  if (String(fd.get("phone")).replace(/\D/g, "").length < 10) { err.textContent = "Enter a 10-digit phone number."; form.elements.phone.focus(); return; }
+  const ph = String(fd.get("phone")).trim(); if (!/@/.test(ph) && ph.replace(/\D/g, "").length < 7) { err.textContent = "Enter a phone number or email we can reach you at."; form.elements.phone.focus(); return; }
   const live = location.protocol.startsWith("http") && !/claude|localhost/.test(location.hostname);
   const btn = form.querySelector("button"); btn.disabled = true; btn.lastChild.textContent = "Sending...";
-  const done = () => { document.getElementById("form-wrap").innerHTML = '<div class="done"><h3>Got it.</h3><p>We&rsquo;ll call you within one business day with what we found on your site.</p></div>'; };
+  const done = () => { document.getElementById("form-wrap").innerHTML = '<div class="done"><h3>Got it.</h3><p>We&rsquo;ll reply within one business day to set up your call.</p></div>'; };
   if (!live) { done(); return; }
   fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fd).toString() })
     .then(r => { if (!r.ok) throw new Error(r.status); done(); })
-    .catch(() => { btn.disabled = false; btn.lastChild.textContent = "Get my free look"; err.textContent = "That didn't send. Check your connection and try again, or message the team at (805) 396-8084."; });
+    .catch(() => { btn.disabled = false; btn.lastChild.textContent = "Book my free look"; err.textContent = "That didn't send. Check your connection and try again, or message the team at levelsitesco@gmail.com."; });
 });
 </script>
 </body>
