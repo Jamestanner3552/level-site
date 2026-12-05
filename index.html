@@ -138,6 +138,27 @@ section{scroll-margin-top:88px}
 .mono{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#b3282d;color:#fff;font:700 15px/1 var(--display);flex:none;border:2px solid #1f3a9e}
 .case-cta{margin-top:48px;display:flex;flex-wrap:wrap;gap:12px}
 
+
+/* before / after */
+.compare{margin-top:clamp(56px,7vw,96px)}
+.compare-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:20px}
+.compare-head h3{font-size:clamp(24px,2.6vw,34px)}
+.compare-head p{color:var(--muted);font-size:15px}
+.ba{position:relative;aspect-ratio:1280/800;max-width:100%;border-radius:20px;overflow:hidden;border:1px solid var(--line-2);background:#fff;--pos:50%;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.ba .before{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--accent);box-shadow:0 0 20px rgba(0,0,0,.4);pointer-events:none}
+.ba .knob{position:absolute;top:50%;left:var(--pos);width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.45);pointer-events:none;transition:transform .25s var(--ease)}
+.ba:hover .knob{transform:scale(1.06)}
+.ba .knob svg{width:22px;height:22px}
+.ba .tag{position:absolute;top:16px;padding:7px 12px;border-radius:999px;font:500 13px/1 var(--body);background:rgba(12,15,18,.78);color:var(--fg);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);pointer-events:none}
+.ba .tag.l{left:16px}.ba .tag.r{right:16px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ba:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:4px}
+.compare-notes{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:24px;color:var(--muted);font-size:15px}
+.compare-notes b{color:var(--fg);font-weight:500}
+@media (max-width:700px){.compare-head{flex-direction:column;align-items:start;gap:8px}.compare-notes{grid-template-columns:1fr;gap:10px}.ba{border-radius:14px}.ba .knob{width:42px;height:42px;margin:-21px 0 0 -21px}.ba .tag{top:10px;font-size:12px}.ba .tag.l{left:10px}.ba .tag.r{right:10px}}
+
 /* ---------- included ---------- */
 .incl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,6vw,96px)}
 .incl-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;padding-block:30px;border-top:1px solid var(--line)}
@@ -281,7 +302,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
         <div class="case-body">
           <div>
             <h3>The problem</h3>
-            <p>A builder template that was hard to use on a phone, listed only part of what the shop does and showed none of its strong reviews.</p>
+            <p>A builder template with leftover placeholder text, a large empty gap at the top, only part of what the shop does and none of its strong reviews.</p>
           </div>
           <div>
             <h3>What we built</h3>
@@ -295,6 +316,26 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
           <div>
             <h3>The result</h3>
             <p>Every service from EV chargers to three-phase switchgear on one page, tap-to-call on every screen, and new hires applying straight to the owner's inbox.</p>
+          </div>
+        </div>
+
+
+        <div class="compare">
+          <div class="compare-head">
+            <h3>Before and after</h3>
+            <p>Drag the handle to compare.</p>
+          </div>
+          <div class="ba" id="ba">
+            <img class="after" src="powersmart-desktop.jpg" width="1280" height="800" alt="After: the new PowerSmart Electric home page">
+            <img class="before" src="powersmart-before.jpg" width="1280" height="800" alt="Before: the old GoDaddy home page, a logo above a large empty space and template text">
+            <span class="tag l">Before</span><span class="tag r">After</span>
+            <span class="bar"></span>
+            <span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+            <input type="range" min="0" max="100" value="50" id="ba-range" aria-label="Compare the old site and the new site">
+          </div>
+          <div class="compare-notes">
+            <p><b>Before:</b> a stock builder page with a large empty gap under the logo, leftover template text and no services, reviews or way to request an estimate.</p>
+            <p><b>After:</b> who they are, what they do and how to reach them, all on the first screen.</p>
           </div>
         </div>
 
@@ -452,6 +493,12 @@ if ("IntersectionObserver" in window && !still) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { stage.classList.add("in"); io.disconnect(); } }), { threshold: 0.25 });
   io.observe(stage);
 } else stage.classList.add("in");
+
+
+// before / after slider
+const ba = document.getElementById("ba"), baRange = document.getElementById("ba-range");
+const setPos = v => { ba.style.setProperty("--pos", v + "%"); baRange.value = v; };
+baRange.addEventListener("input", () => setPos(baRange.value));
 
 // the level
 const level = document.getElementById("level"), bubble = document.getElementById("bubble"), ticks = document.getElementById("ticks"), deg = document.getElementById("deg");
