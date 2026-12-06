@@ -254,6 +254,46 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 .foot-row a{text-decoration:none;transition:color .25s}
 .foot-row a:hover{color:var(--fg)}
 .giant{font:700 clamp(120px,30vw,440px)/.78 var(--display);font-stretch:125%;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px var(--line-2);text-align:center;margin-bottom:-.12em;user-select:none;white-space:nowrap}
+
+/* concept ideas */
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.idea{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.idea .art{position:relative;aspect-ratio:16/10;background:radial-gradient(80% 90% at 70% 10%,var(--glow),transparent 60%),linear-gradient(180deg,#131824,#0d111b);border-bottom:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.idea .tx{padding:26px 28px 30px;display:grid;gap:10px}
+.idea h3{font-size:clamp(22px,2.2vw,28px)}
+.idea p{color:var(--muted);font-size:16.5px;max-width:34em}
+.idea .tag{font:500 13px/1 var(--body);color:var(--faint)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pills button{font:500 14px/1 var(--body);color:var(--fg);background:transparent;border:1px solid var(--line-2);border-radius:999px;padding:10px 16px;cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.pills button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.idea .art>div:not(.mail):not(.belt-c){display:grid;justify-items:center;width:100%}
+.idea .art{padding:28px 0}
+.c-house{width:min(64%,300px);height:auto;margin-bottom:14px}
+.c-house .roof-fill{transition:fill .5s,opacity .5s}
+.c-cap{font:500 14px/1.3 var(--body);color:var(--muted);margin-top:12px;min-height:1.3em;text-align:center}
+.c-card{width:min(78%,340px);background:#0a0d14;border:1px solid var(--line-2);border-radius:14px;padding:16px;margin-top:14px;display:grid;gap:8px}
+.c-card b{font:600 16px/1.2 var(--display)}
+.c-card span{font-size:13.5px;color:var(--muted)}
+.c-card i{display:block;height:8px;border-radius:4px;background:var(--line-2);font-style:normal}
+.mail{width:min(80%,360px);background:#f4f1ea;border-radius:12px;overflow:hidden;box-shadow:0 24px 50px -20px rgba(0,0,0,.7);color:#161a2e}
+.mail .bar{height:34px;background:#fff;border-bottom:4px solid var(--accent-ink)}
+.mail .bd{padding:14px 16px;display:grid;gap:7px}
+.mail b{font:700 16px/1.1 var(--display)}
+.mail .row{display:flex;gap:6px}
+.mail .row u{text-decoration:none;font:600 11px/1 var(--body);background:#161a2e;color:#fff;border-radius:999px;padding:7px 12px}
+.mail .row u+u{background:#cfd3e0;color:#161a2e}
+.mail i{display:block;height:7px;border-radius:4px;background:#d6d1c4}
+.mail i.s{width:60%}
+.belt-c{width:100%;overflow:hidden;display:grid;gap:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.belt-c div{display:flex;gap:12px;width:max-content;animation:bc 28s linear infinite}
+.belt-c div:nth-child(2){animation-direction:reverse;animation-duration:34s}
+.belt-c span{width:170px;height:76px;border-radius:12px;background:#0a0d14;border:1px solid var(--line-2);padding:12px;display:grid;align-content:space-between}
+.belt-c span em{font-style:normal;letter-spacing:2px;color:var(--accent);font-size:12px}
+.belt-c span i{display:block;height:6px;border-radius:3px;background:var(--line-2)}
+@keyframes bc{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.belt-c div{animation:none}}
+@media (max-width:860px){.ideas{grid-template-columns:1fr}.idea .art{aspect-ratio:auto;min-height:250px}}
 </style>
 </head>
 <body>
@@ -368,6 +408,66 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
           <a class="btn btn-ghost" href="https://powersmartelectric.netlify.app" target="_blank" rel="noopener">Visit the live site</a>
         </div>
       </article>
+    </div>
+  </section>
+
+
+  <section class="sec" id="ideas">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Ideas from the studio</h2>
+        <p>Concepts we sketch for trades and service businesses. Every shop gets its own version, built from how its customers actually look for help.</p>
+      </div>
+      <div class="ideas">
+        <article class="idea">
+          <div class="art">
+            <div>
+              <svg class="c-house" id="ch" viewBox="0 0 300 190" role="img" aria-label="A house whose roof changes with each service">
+                <defs>
+                  <pattern id="p-build" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14L14 0" stroke="#8a93a8" stroke-width="2"/></pattern>
+                  <pattern id="p-roof" width="22" height="12" patternUnits="userSpaceOnUse"><path d="M0 11H22M11 0V11" stroke="#e4e7ee" stroke-width="2" fill="none"/></pattern>
+                  <pattern id="p-fix" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#9aa1b2"/><circle cx="9" cy="9" r="2" fill="#626a7d"/></pattern>
+                </defs>
+                <path d="M20 90 L150 20 L280 90Z" id="ch-roof" class="roof-fill" fill="url(#p-roof)" stroke="#e4e7ee" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M42 92V176H258V92" fill="none" stroke="#626a7d" stroke-width="3"/>
+                <rect x="128" y="120" width="44" height="56" fill="none" stroke="#626a7d" stroke-width="3"/>
+                <rect x="62" y="116" width="42" height="36" fill="none" stroke="#626a7d" stroke-width="3"/>
+                <rect x="196" y="116" width="42" height="36" fill="none" stroke="#626a7d" stroke-width="3"/>
+              </svg>
+              <div class="pills" id="ch-pills"><button data-k="p-build" data-t="New builds, framed and finished" aria-pressed="false">Build</button><button data-k="p-roof" data-t="Roofing, tile to metal" aria-pressed="true">Roof</button><button data-k="p-fix" data-t="Repair and restoration after damage" aria-pressed="false">Restore</button></div>
+              <div class="c-cap" id="ch-cap" aria-live="polite">Roofing, tile to metal</div>
+            </div>
+          </div>
+          <div class="tx"><span class="tag">For contractors with more than one trade</span><h3>A house that shows what you do</h3><p>Visitors pick a service and the drawing on screen changes with it, so a company with three trades never looks like it only does one.</p></div>
+        </article>
+
+        <article class="idea">
+          <div class="art">
+            <div style="width:100%;display:grid;justify-items:center">
+              <div class="pills" id="cg-pills"><button data-t="Usually a larger animal. Needs a licensed trapper." aria-pressed="true">Thumping</button><button data-t="Often rodents. Sealing the entry matters most." aria-pressed="false">Scratching</button><button data-t="Needs specialist handling. Call first." aria-pressed="false">Squeaking</button></div>
+              <div class="c-card"><b id="cg-t">What you're hearing</b><span id="cg-s">Usually a larger animal. Needs a licensed trapper.</span><i style="width:80%"></i><i style="width:55%"></i></div>
+            </div>
+          </div>
+          <div class="tx"><span class="tag">For service businesses people call in a panic</span><h3>Start with the problem, not the company</h3><p>A short picker that matches what a customer notices to what you do about it. They get an answer in ten seconds and a pre-filled request form.</p></div>
+        </article>
+
+        <article class="idea">
+          <div class="art">
+            <div class="mail" aria-hidden="true"><div class="bar"></div><div class="bd"><b>New request: Alex, roof leak</b><i class="s"></i><div class="row"><u>Call Alex</u><u>Email back</u></div><i></i><i></i><i class="s"></i></div></div>
+          </div>
+          <div class="tx"><span class="tag">Included in every build</span><h3>Leads that look like they matter</h3><p>Each form request lands in your inbox with your logo, a call button, a reply-to-customer link and their photos. The customer gets a confirmation that says what happens next.</p></div>
+        </article>
+
+        <article class="idea">
+          <div class="art">
+            <div class="belt-c" aria-hidden="true">
+              <div><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span></div>
+              <div><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span></div>
+            </div>
+          </div>
+          <div class="tx"><span class="tag">For shops with strong word of mouth</span><h3>Your best reviews, always moving</h3><p>Real reviews from Google and Angi drift across the page, so new visitors see proof before they scroll to your phone number.</p></div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -550,6 +650,20 @@ form.addEventListener("submit", e => {
     .then(r => { if (!r.ok) throw new Error(r.status); done(); })
     .catch(() => { btn.disabled = false; btn.lastChild.textContent = "Book my free look"; err.textContent = "That didn't send. Check your connection and try again, or message the team at levelsitesco@gmail.com."; });
 });
+</script>
+
+<script>
+(function(){
+  var p=document.getElementById("ch-pills"); if(!p) return;
+  var roof=document.getElementById("ch-roof"), cap=document.getElementById("ch-cap");
+  p.addEventListener("click",function(e){var b=e.target.closest("button"); if(!b) return;
+    p.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+    roof.setAttribute("fill","url(#"+b.dataset.k+")"); cap.textContent=b.dataset.t;});
+  var g=document.getElementById("cg-pills"), gs=document.getElementById("cg-s"), gt=document.getElementById("cg-t");
+  g.addEventListener("click",function(e){var b=e.target.closest("button"); if(!b) return;
+    g.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+    gt.textContent="You're hearing: "+b.textContent.toLowerCase(); gs.textContent=b.dataset.t;});
+})();
 </script>
 </body>
 </html>
