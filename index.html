@@ -293,6 +293,12 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 .belt-c span i{display:block;height:6px;border-radius:3px;background:var(--line-2)}
 @keyframes bc{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.belt-c div{animation:none}}
+.idea.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.idea.wide .art{aspect-ratio:auto;min-height:340px;padding:0;border-bottom:0;border-right:1px solid var(--line)}
+.idea.wide .art canvas{width:100%;height:100%;min-height:340px;display:block;cursor:grab;touch-action:none}
+.idea.wide .tx{align-content:center;padding:clamp(26px,4vw,48px)}
+.idea.wide .hint{font-size:13.5px;color:var(--faint)}
+@media (max-width:860px){.idea.wide{grid-template-columns:1fr}.idea.wide .art{border-right:0;border-bottom:1px solid var(--line);min-height:280px}.idea.wide .art canvas{min-height:280px}}
 @media (max-width:860px){.ideas{grid-template-columns:1fr}.idea .art{aspect-ratio:auto;min-height:250px}}
 </style>
 </head>
@@ -466,6 +472,11 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
             </div>
           </div>
           <div class="tx"><span class="tag">For shops with strong word of mouth</span><h3>Your best reviews, always moving</h3><p>Real reviews from Google and Angi drift across the page, so new visitors see proof before they scroll to your phone number.</p></div>
+        </article>
+
+        <article class="idea wide">
+          <div class="art"><div style="display:block;width:100%;height:100%"><canvas id="mdl" role="img" aria-label="A building interior drawn as a wireframe that you can drag to turn in any direction"></canvas></div></div>
+          <div class="tx"><span class="tag">For contractors who build interiors and structures</span><h3>A building your customers can turn in their hands</h3><p>A live 3D model of the work, drawn right on the page. Visitors drag it any direction, and each scope you offer can light up where it sits in the building. It shows the job before a single photo loads.</p><span class="hint">Try it: drag any direction. Double-click to reset.</span></div>
         </article>
       </div>
     </div>
@@ -663,6 +674,51 @@ form.addEventListener("submit", e => {
   g.addEventListener("click",function(e){var b=e.target.closest("button"); if(!b) return;
     g.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
     gt.textContent="You're hearing: "+b.textContent.toLowerCase(); gs.textContent=b.dataset.t;});
+})();
+
+// idea: draggable 3D model
+(function(){
+  const cv=document.getElementById("mdl"); if(!cv) return;
+  const ctx=cv.getContext("2d"), reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W=0,H=0,dpr=1,vis=true,yaw=0,pit=0,drag=null,t0=performance.now();
+  const size=()=>{const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)};
+  new ResizeObserver(size).observe(cv); size();
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+  const seg=[],quad=[];
+  const L=(a,b,k)=>seg.push([a,b,k]);
+  const X=14,Z=9,Y=5; // room
+  [[0,0],[X,0],[X,Z],[0,Z]].forEach((p,i,arr)=>{const q=arr[(i+1)%4];L([p[0],0,p[1]],[q[0],0,q[1]],"w");L([p[0],Y,p[1]],[q[0],Y,q[1]],"w");L([p[0],0,p[1]],[p[0],Y,p[1]],"w")});
+  for(let x=0;x<=X;x+=2)L([x,Y-.5,0],[x,Y-.5,Z],"c");
+  for(let z=0;z<=Z;z+=1.5)L([0,Y-.5,z],[X,Y-.5,z],"c");
+  for(let x=1;x<X;x+=4)for(let z=1.5;z<Z;z+=3){const a=[x,Y-.52,z];quad.push([a,[x+1.6,a[1],z],[x+1.6,a[1],z+.8],[x,a[1],z+.8]])}
+  for(let x=3;x<X;x+=3.5){L([x,0,2],[x,Y-.5,2],"s");L([x,0,Z-2],[x,Y-.5,Z-2],"s")}
+  L([0,0,2],[X,0,2],"s");L([0,0,Z-2],[X,0,Z-2],"s");
+  cv.addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,a:yaw,p:pit};cv.setPointerCapture(e.pointerId);cv.style.cursor="grabbing"});
+  cv.addEventListener("pointermove",e=>{if(drag){yaw=drag.a+(e.clientX-drag.x)*.006;pit=Math.max(-1.1,Math.min(1.2,drag.p+(e.clientY-drag.y)*.006))}});
+  const up=()=>{drag=null;cv.style.cursor="grab"};cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
+  cv.addEventListener("dblclick",()=>{yaw=0;pit=0});
+  const tg=[X/2,2,Z/2],R=24,ey0=9;
+  function frame(now){requestAnimationFrame(frame);if(!vis||!W)return;
+    const t=(now-t0)/1000,a=.7+yaw+(reduce||drag?0:Math.sin(t*.12)*.3);
+    const ey=ey0-tg[1],D=Math.hypot(R,ey),p=Math.max(-1.3,Math.min(1.45,Math.atan2(ey,R)+pit));
+    const eye=[tg[0]+Math.sin(a)*D*Math.cos(p),tg[1]+D*Math.sin(p),tg[2]+Math.cos(a)*D*Math.cos(p)];
+    let f=[tg[0]-eye[0],tg[1]-eye[1],tg[2]-eye[2]];const fl=Math.hypot(...f);f=f.map(v=>v/fl);
+    let rt=[f[2],0,-f[0]];const rl=Math.hypot(...rt);rt=rt.map(v=>-v/rl);
+    const up=[rt[1]*f[2]-rt[2]*f[1],rt[2]*f[0]-rt[0]*f[2],rt[0]*f[1]-rt[1]*f[0]];
+    const foc=Math.min(W,H*1.5)*1.25;
+    const cam=q=>{const d=[q[0]-eye[0],q[1]-eye[1],q[2]-eye[2]];return[d[0]*rt[0]+d[1]*rt[1]+d[2]*rt[2],d[0]*up[0]+d[1]*up[1]+d[2]*up[2],d[0]*f[0]+d[1]*f[1]+d[2]*f[2]]};
+    const pj=c=>[W/2+foc*c[0]/c[2],H/2-foc*c[1]/c[2]];
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.lineCap="round";
+    ctx.fillStyle="rgba(159,176,214,.22)";ctx.globalAlpha=1;
+    for(const q of quad){const cs=q.map(cam);if(cs.some(c=>c[2]<.5))continue;const ps=cs.map(pj);ctx.beginPath();ctx.moveTo(...ps[0]);for(let i=1;i<4;i++)ctx.lineTo(...ps[i]);ctx.closePath();ctx.fill()}
+    const col={w:"#6c7794",c:"#9fb0d6",s:"#4a5470"};
+    for(const [A0,B0,k] of seg){let A=cam(A0),B=cam(B0);const n=.5;if(A[2]<n&&B[2]<n)continue;
+      if(A[2]<n){const m=(n-A[2])/(B[2]-A[2]);A=A.map((v,i)=>v+(B[i]-v)*m)}
+      if(B[2]<n){const m=(n-B[2])/(A[2]-B[2]);B=B.map((v,i)=>v+(A[i]-v)*m)}
+      const pa=pj(A),pb=pj(B);ctx.strokeStyle=col[k];ctx.lineWidth=k==="c"?1.3:1.6;ctx.globalAlpha=k==="s"?.7:.95;
+      ctx.beginPath();ctx.moveTo(...pa);ctx.lineTo(...pb);ctx.stroke()}
+    ctx.globalAlpha=1}
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
