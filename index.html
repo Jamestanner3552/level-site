@@ -86,6 +86,10 @@ p{margin:0}
 .nav .btn{height:42px;padding:0 20px;color:var(--accent-ink)}
 .nav .btn:hover{color:var(--accent-ink)}
 @media (max-width:800px){.nav a:not(.btn){display:none}}
+.nav .btn-ghost,.nav .btn-ghost:hover{color:var(--fg)}
+.nav .btn{white-space:nowrap}
+@media (max-width:420px){.nav{gap:8px}.nav .btn{padding:0 13px;font-size:14px}}
+
 
 /* ---------- hero ---------- */
 .hero{padding-block:clamp(72px,12vw,150px) 0}
@@ -315,6 +319,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
       <a href="#process">Process</a>
       <a href="#about">About</a>
       <a href="#questions">Questions</a>
+      <a class="btn btn-ghost" href="pricing.html">Pricing</a>
       <a class="btn btn-solid" href="#contact">Book a call</a>
     </nav>
   </div>
@@ -537,7 +542,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
         <details><summary>Who owns the website?<span class="pm"></span></summary><div class="ans">You do. The site, your domain and the hosting account are in your name. We're added as a helper so we can make updates.</div></details>
         <details><summary>I already pay GoDaddy or Wix. What happens to that?<span class="pm"></span></summary><div class="ans">You keep your domain and your email. Once the new site is live, you can cancel the website builder plan you no longer need.</div></details>
         <details><summary>Do I have to write anything or take photos?<span class="pm"></span></summary><div class="ans">No. We write the site from what's already online about you and one short phone call. If you have photos of your work, send them over and we'll add them.</div></details>
-        <details><summary>How much does it cost?<span class="pm"></span></summary><div class="ans">It depends on your site. We'll give you a price after a quick look at your current site and what you pay for it now. Seeing a new version costs nothing.</div></details>
+        <details><summary>How much does it cost?<span class="pm"></span></summary><div class="ans">It depends on your site. We'll give you a price after a quick look at your current site and what you pay for it now. Seeing a new version costs nothing. You can see our prices on the <a href="pricing.html" style="text-decoration:underline">pricing page</a>.</div></details>
       </div>
     </div>
   </section>
@@ -579,7 +584,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 <footer>
   <div class="wrap foot-row">
     <span>&copy; 2026 Level. Working with businesses worldwide.</span>
-    <nav aria-label="Footer"><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Footer"><a href="#work">Work</a><a href="#process">Process</a><a href="pricing.html">Pricing</a><a href="#contact">Contact</a></nav>
   </div>
   <div class="giant" aria-hidden="true">Level</div>
 </footer>
