@@ -159,6 +159,35 @@ p{margin:0}
 @media (max-width:999px){.ph{width:27%;right:-1%}.hero::before{-webkit-mask-image:radial-gradient(90% 40% at 60% 38%,#000,transparent 75%);mask-image:radial-gradient(90% 40% at 60% 38%,#000,transparent 75%)}}
 @media (prefers-reduced-motion:reduce){.win,.ph,.tag-new{animation:none;opacity:1;transform:none}.shot .new{animation:none;clip-path:inset(0)}.scan{display:none}.tag-old{display:none}}
 
+
+/* ---------- depth: banded sections, ambient light, raised surfaces ---------- */
+#why,#creatives{position:relative;margin-top:clamp(110px,14vw,180px);padding-block:clamp(72px,9vw,120px);background:linear-gradient(180deg,var(--bg-2),var(--bg) 92%);border-top:1px solid var(--line)}
+#why::before,#creatives::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(190,205,240,.35) 50%,transparent)}
+#creatives{margin-top:0;border-top:1px solid var(--line)}
+#why::after,#creatives::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(50% 60% at 85% 0%,var(--glow),transparent 70%)}
+#why>.wrap,#creatives>.wrap{position:relative;z-index:1}
+#more{padding-top:clamp(90px,11vw,140px)}
+.go-grid a{background:linear-gradient(180deg,#161c2a,var(--surface));box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -24px rgba(0,0,0,.7);transition:border-color .25s,transform .35s var(--ease)}
+.go-grid a:hover{transform:translateY(-3px)}
+.founder .note{padding:28px 30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#121724,var(--bg-2));box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 30px 60px -36px rgba(0,0,0,.8)}
+/* creatives */
+.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(36px,6vw,88px);align-items:center}
+.cr h2{font-size:clamp(36px,4.3vw,60px);margin-bottom:22px}
+.cr .lead{color:var(--muted);font-size:clamp(17px,1.5vw,19px);max-width:30em;margin:0 0 28px}
+.cr ul{list-style:none;padding:0;margin:0 0 34px;display:grid;gap:18px;max-width:32em}
+.cr li{padding-left:22px;position:relative;color:var(--muted)}
+.cr li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:var(--accent)}
+.cr li b{display:block;color:var(--fg);font-weight:500}
+.pipe{background:linear-gradient(180deg,#151b29,var(--surface));border:1px solid var(--line-2);border-radius:20px;padding:10px;box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 50px 90px -40px rgba(0,0,0,.85)}
+.pipe-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 14px;color:var(--faint);font-size:14px}
+.pipe-head b{color:var(--fg);font-weight:500}
+.pipe-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:15px 16px;border-top:1px solid var(--line)}
+.pipe-row strong{font-weight:500;font-size:16px}
+.pipe-row span.sub{color:var(--faint);font-size:14px;grid-column:1}
+.pipe-row .st{grid-row:1/3;grid-column:2;font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
+.pipe-row .st.ok{color:var(--fg);background:rgba(160,175,210,.12);border-color:rgba(160,175,210,.35)}
+@media (max-width:820px){.cr{grid-template-columns:1fr}}
+
 /* the level */
 
 .facts{margin:clamp(64px,8vw,104px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
@@ -437,7 +466,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
       </dl>
     </div>
   </section>
-  <section class="sec" id="why">
+  <section id="why">
     <div class="wrap">
       <div class="sec-head">
         <h2>What a weak site costs</h2>
@@ -450,6 +479,27 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
       </ul>
       <p class="stats-note">These are survey and research figures, not a promise about any one business.</p>
       <p style="margin-top:28px"><a class="btn btn-solid" href="calculator.html">Try the calculator with your numbers</a></p>
+    </div>
+  </section>
+  <section id="creatives">
+    <div class="wrap cr">
+      <div>
+        <h2>For photographers and creative studios.</h2>
+        <p class="lead">Your work is the product, and your site is where people decide to book you. We build or rebuild it so it shows the work well, and so every inquiry and deposit lands somewhere organized.</p>
+        <ul>
+          <li><b>A site that shows the work</b>Fast galleries that look right on a phone, with your own style and your logo kept.</li>
+          <li><b>Inquiries in one place</b>A booking form that asks what you need to know, and sends each request straight to your inbox.</li>
+          <li><b>Payments you can follow</b>Deposit and invoice links through Stripe, so you can see who has paid and who hasn't.</li>
+        </ul>
+        <a class="btn btn-solid" href="#contact"><i class="dot"></i>Get a free look</a>
+      </div>
+      <div class="pipe" role="img" aria-label="Example of how booking requests and payments are organized, with sample entries">
+        <div class="pipe-head"><b>This week</b><span>Sample entries</span></div>
+        <div class="pipe-row"><strong>Wedding, June</strong><span class="st ok">Deposit paid</span><span class="sub">Inquiry received Monday</span></div>
+        <div class="pipe-row"><strong>Family session</strong><span class="st">Deposit requested</span><span class="sub">Date held for 3 days</span></div>
+        <div class="pipe-row"><strong>Brand shoot</strong><span class="st">New inquiry</span><span class="sub">Reply with availability</span></div>
+        <div class="pipe-row"><strong>Portrait session</strong><span class="st ok">Paid in full</span><span class="sub">Gallery ready to send</span></div>
+      </div>
     </div>
   </section>
   <section class="sec" id="more">
