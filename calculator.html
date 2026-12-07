@@ -440,7 +440,7 @@ const t=document.getElementById("top"),on=()=>t.classList.toggle("scrolled",scro
    return '<div class="sc"><div><b>'+s[0]+'</b><small>'+s[2]+': about '+one(extraInq)+(one(extraInq)==='1'?' more inquiry':' more inquiries')+' and '+one(jobs)+(one(jobs)==='1'?' more job':' more jobs')+' a month</small></div><div class="amt">'+money(rev)+'<small>a month</small></div></div>';
   }).join('');
   var jobsToPay=job>0?Math.ceil(2500/job*10)/10:0;
-  $('be').innerHTML=job>0?'For scale: a $2,500 full rebuild pays for itself after about <b>'+one(Math.max(1,jobsToPay))+(jobsToPay<=1?' job':' jobs')+'</b> at your average job value. A $149 a month care plan is about <b>'+one(149/job*100)+'%</b> of one job.':'Enter an average job value to see how a rebuild compares.';
+  $('be').innerHTML=job>0?'For scale: a full site from $2,500 pays for itself after about <b>'+one(Math.max(1,jobsToPay))+(jobsToPay<=1?' job':' jobs')+'</b> at your average job value. A $149 a month care plan is about <b>'+one(149/job*100)+'%</b> of one job.':'Enter an average job value to see how a rebuild compares.';
  }
  ['inq','job','close','chk'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
 })();
