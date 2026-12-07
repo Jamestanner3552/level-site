@@ -315,7 +315,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 
 .menu-btn,.mm{display:none}
 @media (max-width:800px){
- .nav .btn-ghost{display:none}
+ .nav .btn-ghost{display:none}.nav .btn-solid{order:1}.menu-btn{order:2}
  .menu-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:1px solid var(--line-2,#2a3144);border-radius:999px;background:transparent;color:var(--fg);font:500 14px var(--body,inherit);cursor:pointer}
  .menu-btn i{width:14px;height:10px;position:relative;display:inline-block}
  .menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .25s,top .25s}
