@@ -209,6 +209,14 @@ section{scroll-margin-top:88px}
 @media (max-width:860px){.founder{grid-template-columns:1fr;gap:28px}}
 
 /* ---------- faq ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.stats li{list-style:none;padding:36px 32px 36px 0;border-bottom:1px solid var(--line)}
+.stats li+li{padding-left:32px;border-left:1px solid var(--line)}
+.stats .n{font:600 clamp(48px,6vw,84px)/1 var(--display);letter-spacing:-.03em;color:#fff;display:block;margin-bottom:16px}
+.stats p{margin:0 0 12px;color:var(--muted);font-size:17px}
+.stats a{color:var(--accent);font-size:14px}
+.stats-note{color:var(--muted);font-size:14px;margin:20px 0 0;max-width:60em}
+@media (max-width:860px){.stats{grid-template-columns:1fr}.stats li,.stats li+li{padding:28px 0;border-left:0}}
 .faq{border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
 .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px 0;font:500 clamp(18px,1.8vw,22px)/1.35 var(--display);font-stretch:104%;letter-spacing:-.01em;transition:color .25s}
@@ -504,6 +512,22 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
     </div>
   </section>
 
+  <section class="sec" id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>What a weak site costs</h2>
+        <p>Customers check you out before they call. Here is what the research says about that first look.</p>
+      </div>
+      <ul class="stats" style="padding:0;margin:0">
+        <li><span class="n">50%</span><p>of consumers visit a local business's website after reading positive reviews.</p><a href="https://www.brightlocal.com/blog/do-local-businesses-still-need-a-website/" target="_blank" rel="noopener">BrightLocal</a></li>
+        <li><span class="n">40%</span><p>of consumers leave a page that takes longer than three seconds to load.</p><a href="https://business.google.com/ca-en/think/marketing-strategies/mobile-page-speed-load-time/" target="_blank" rel="noopener">Google</a></li>
+        <li><span class="n">83%</span><p>of US small businesses have a website. Not having one is now the exception.</p><a href="https://www.networksolutions.com/blog/statistics/small-business-website-statistics/" target="_blank" rel="noopener">Clutch survey, 2025</a></li>
+      </ul>
+      <p class="stats-note">These are survey and research figures, not a promise about any one business.</p>
+      <p style="margin-top:28px"><a class="btn btn-solid" href="calculator.html">Try the calculator with your numbers</a></p>
+    </div>
+  </section>
+
   <section class="sec" id="process">
     <div class="wrap">
       <div class="sec-head">
@@ -584,7 +608,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 <footer>
   <div class="wrap foot-row">
     <span>&copy; 2026 Level. Working with businesses worldwide.</span>
-    <nav aria-label="Footer"><a href="#work">Work</a><a href="#process">Process</a><a href="pricing.html">Pricing</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Footer"><a href="#work">Work</a><a href="#process">Process</a><a href="pricing.html">Pricing</a><a href="calculator.html">Calculator</a><a href="#contact">Contact</a></nav>
   </div>
   <div class="giant" aria-hidden="true">Level</div>
 </footer>
