@@ -329,26 +329,26 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
  .mm a small{color:var(--muted);font-size:14px;margin-left:8px}
 }
 @media (prefers-reduced-motion:reduce){.mm{transition:none}}
+
+.go-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.go-grid a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px 26px 28px;text-decoration:none;transition:border-color .25s}
+.go-grid a:hover{border-color:var(--line-2)}
+.go-grid h3{font-size:21px;margin-bottom:8px}
+.go-grid p{color:var(--muted);font-size:16px;margin:0}
+@media (max-width:980px){.go-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#" aria-label="Level, back to top">
+    <a class="brand" href="#" aria-label="Level, home">
       <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10.68 24.82A20 20 0 0 1 47.32 20" fill="none" stroke-width="5.5" stroke-linecap="round" style="stroke:var(--accent)"/><path d="M51.6 27.4 53.4 16.4 42.6 21.6Z" style="fill:var(--accent)"/><path d="M49.32 35.18A20 20 0 0 1 12.68 40" fill="none" stroke-width="5.5" stroke-linecap="round" style="stroke:var(--muted)"/><path d="M8.4 32.6 6.6 43.6 17.4 38.4Z" style="fill:var(--muted)"/></svg>
       Level
     </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#process">Process</a>
-      <a href="#about">About</a>
-      <a href="#questions">Questions</a>
-      <a class="btn btn-ghost" href="pricing.html">Pricing</a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mm"><i aria-hidden="true"></i>Menu</button><a class="btn btn-solid" href="#contact">Book a call</a>
-    </nav>
+    <nav class="nav" aria-label="Main"><a href="work.html">Work</a><a href="ideas.html">Ideas</a><a href="how-it-works.html">How it works</a><a class="btn btn-ghost" href="pricing.html">Pricing</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mm"><i aria-hidden="true"></i>Menu</button><a class="btn btn-solid" href="#contact">Book a call</a></nav>
   </div>
-<div class="mm" id="mm"><div class="mm-in"><a href="#work">Work</a><a href="#process">How it works</a><a href="#about">About</a><a href="#questions">Questions</a><a href="pricing.html">Pricing</a><a href="calculator.html">Calculator</a></div></div></header>
+<div class="mm" id="mm"><div class="mm-in"><a href="work.html">Work</a><a href="ideas.html">Ideas</a><a href="how-it-works.html">How it works</a><a href="#about">About</a><a href="pricing.html">Pricing</a><a href="calculator.html">Calculator</a></div></div></header>
 
 <main>
   <section class="hero">
@@ -363,7 +363,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
         <p class="lede">Level rebuilds websites for <b>businesses of every kind,</b> from contractors to shops, studios and restaurants. Fast on every phone, your real reviews up front, and every inquiry sent straight to you.</p>
         <div class="actions">
           <a class="btn btn-solid" href="#contact"><span class="dot"></span>Get a free look</a>
-          <a class="btn btn-ghost" href="#work">See the work</a>
+          <a class="btn btn-ghost" href="work.html">See the work</a>
         </div>
       </div>
       <dl class="facts fade">
@@ -373,162 +373,6 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
       </dl>
     </div>
   </section>
-
-  <section class="sec" id="work">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Selected work</h2>
-        <p>One shop, start to finish. What it looked like, what we built and what the owner said when he saw it.</p>
-      </div>
-
-      <article class="case">
-        <div class="case-meta">
-          <dl><dt>Client</dt><dd>PowerSmart Electric, Inc.</dd></dl>
-          <dl><dt>Industry</dt><dd>Licensed electrical contractor</dd></dl>
-          <dl><dt>Location</dt><dd>Ventura, CA</dd></dl>
-          <dl><dt>Scope</dt><dd>Full rebuild, hiring page, listings</dd></dl>
-        </div>
-
-        <div class="stage" id="stage">
-          <img class="desk" src="powersmart-desktop.jpg" width="1280" height="800" alt="PowerSmart Electric's new home page on a laptop, with a navy hero and an interactive breaker panel listing their services">
-          <img class="phone" src="powersmart-phone.jpg" width="780" height="1328" alt="The same home page on a phone">
-        </div>
-
-        <div class="case-body">
-          <div>
-            <h3>The problem</h3>
-            <p>A builder template with leftover placeholder text, a large empty gap at the top, only part of what the shop does and none of its strong reviews.</p>
-          </div>
-          <div>
-            <h3>What we built</h3>
-            <ul>
-              <li>An interactive breaker panel of every service</li>
-              <li>Real reviews from Google and Angi on a moving belt</li>
-              <li>Free estimate form and chat that send leads to the owner</li>
-              <li>A careers page with drag-and-drop resume upload</li>
-            </ul>
-          </div>
-          <div>
-            <h3>The result</h3>
-            <p>Every service from EV chargers to three-phase switchgear on one page, tap-to-call on every screen, and new hires applying straight to the owner's inbox.</p>
-          </div>
-        </div>
-
-
-        <div class="compare">
-          <div class="compare-head">
-            <h3>Before and after</h3>
-            <p>Drag the handle to compare.</p>
-          </div>
-          <div class="ba" id="ba">
-            <img class="after" src="powersmart-desktop.jpg" width="1280" height="800" alt="After: the new PowerSmart Electric home page">
-            <img class="before" src="powersmart-before.jpg" width="1280" height="800" alt="Before: the old GoDaddy home page, a logo above a large empty space and template text">
-            <span class="tag l">Before</span><span class="tag r">After</span>
-            <span class="bar"></span>
-            <span class="knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-            <input type="range" min="0" max="100" value="50" id="ba-range" aria-label="Compare the old site and the new site">
-          </div>
-          <div class="compare-notes">
-            <p><b>Before:</b> a stock builder page with a large empty gap under the logo, leftover template text and no services, reviews or way to request an estimate.</p>
-            <p><b>After:</b> who they are, what they do and how to reach them, all on the first screen.</p>
-          </div>
-        </div>
-
-        <figure class="quote">
-          <blockquote>That looks really good. Huge upgrade from what I had.</blockquote>
-          <figcaption><span class="mono" aria-hidden="true">PS</span><span><b>Brent</b>Owner, PowerSmart Electric</span></figcaption>
-        </figure>
-
-        <div class="case-cta">
-          <a class="btn btn-solid" href="#contact"><span class="dot"></span>Get a free look at your site</a>
-          <a class="btn btn-ghost" href="https://powersmartelectric.netlify.app" target="_blank" rel="noopener">Visit the live site</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-
-  <section class="sec" id="ideas">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Ideas from the studio</h2>
-        <p>Concepts we sketch for trades and service businesses. Every shop gets its own version, built from how its customers actually look for help.</p>
-      </div>
-      <div class="ideas">
-        <article class="idea">
-          <div class="art">
-            <div>
-              <svg class="c-house" id="ch" viewBox="0 0 300 190" role="img" aria-label="A house whose roof changes with each service">
-                <defs>
-                  <pattern id="p-build" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14L14 0" stroke="#8a93a8" stroke-width="2"/></pattern>
-                  <pattern id="p-roof" width="22" height="12" patternUnits="userSpaceOnUse"><path d="M0 11H22M11 0V11" stroke="#e4e7ee" stroke-width="2" fill="none"/></pattern>
-                  <pattern id="p-fix" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#9aa1b2"/><circle cx="9" cy="9" r="2" fill="#626a7d"/></pattern>
-                </defs>
-                <path d="M20 90 L150 20 L280 90Z" id="ch-roof" class="roof-fill" fill="url(#p-roof)" stroke="#e4e7ee" stroke-width="3" stroke-linejoin="round"/>
-                <path d="M42 92V176H258V92" fill="none" stroke="#626a7d" stroke-width="3"/>
-                <rect x="128" y="120" width="44" height="56" fill="none" stroke="#626a7d" stroke-width="3"/>
-                <rect x="62" y="116" width="42" height="36" fill="none" stroke="#626a7d" stroke-width="3"/>
-                <rect x="196" y="116" width="42" height="36" fill="none" stroke="#626a7d" stroke-width="3"/>
-              </svg>
-              <div class="pills" id="ch-pills"><button data-k="p-build" data-t="New builds, framed and finished" aria-pressed="false">Build</button><button data-k="p-roof" data-t="Roofing, tile to metal" aria-pressed="true">Roof</button><button data-k="p-fix" data-t="Repair and restoration after damage" aria-pressed="false">Restore</button></div>
-              <div class="c-cap" id="ch-cap" aria-live="polite">Roofing, tile to metal</div>
-            </div>
-          </div>
-          <div class="tx"><span class="tag">For contractors with more than one trade</span><h3>A house that shows what you do</h3><p>Visitors pick a service and the drawing on screen changes with it, so a company with three trades never looks like it only does one.</p></div>
-        </article>
-
-        <article class="idea">
-          <div class="art">
-            <div style="width:100%;display:grid;justify-items:center">
-              <div class="pills" id="cg-pills"><button data-t="Usually a larger animal. Needs a licensed trapper." aria-pressed="true">Thumping</button><button data-t="Often rodents. Sealing the entry matters most." aria-pressed="false">Scratching</button><button data-t="Needs specialist handling. Call first." aria-pressed="false">Squeaking</button></div>
-              <div class="c-card"><b id="cg-t">What you're hearing</b><span id="cg-s">Usually a larger animal. Needs a licensed trapper.</span><i style="width:80%"></i><i style="width:55%"></i></div>
-            </div>
-          </div>
-          <div class="tx"><span class="tag">For service businesses people call in a panic</span><h3>Start with the problem, not the company</h3><p>A short picker that matches what a customer notices to what you do about it. They get an answer in ten seconds and a pre-filled request form.</p></div>
-        </article>
-
-        <article class="idea">
-          <div class="art">
-            <div class="mail" aria-hidden="true"><div class="bar"></div><div class="bd"><b>New request: Alex, roof leak</b><i class="s"></i><div class="row"><u>Call Alex</u><u>Email back</u></div><i></i><i></i><i class="s"></i></div></div>
-          </div>
-          <div class="tx"><span class="tag">Included in every build</span><h3>Leads that look like they matter</h3><p>Each form request lands in your inbox with your logo, a call button, a reply-to-customer link and their photos. The customer gets a confirmation that says what happens next.</p></div>
-        </article>
-
-        <article class="idea">
-          <div class="art">
-            <div class="belt-c" aria-hidden="true">
-              <div><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span></div>
-              <div><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span><span><em>&#9733;&#9733;&#9733;&#9733;&#9733;</em><i></i></span></div>
-            </div>
-          </div>
-          <div class="tx"><span class="tag">For shops with strong word of mouth</span><h3>Your best reviews, always moving</h3><p>Real reviews from Google and Angi drift across the page, so new visitors see proof before they scroll to your phone number.</p></div>
-        </article>
-
-        <article class="idea wide">
-          <div class="art"><div style="display:block;width:100%;height:100%"><canvas id="mdl" role="img" aria-label="A building interior drawn as a wireframe that you can drag to turn in any direction"></canvas></div></div>
-          <div class="tx"><span class="tag">For contractors who build interiors and structures</span><h3>A building your customers can turn in their hands</h3><p>A live 3D model of the work, drawn right on the page. Visitors drag it any direction, and each scope you offer can light up where it sits in the building. It shows the job before a single photo loads.</p><span class="hint">Try it: drag any direction. Double-click to reset.</span></div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="included">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>On every Level site</h2>
-        <p>Built around how people actually choose a business: on a phone, in a hurry, reading reviews.</p>
-      </div>
-      <div class="incl">
-        <div class="incl-item"><h3>Phone first</h3><p>Most customers find you on their phone, so that's where we design first and test hardest.</p></div>
-        <div class="incl-item"><h3>One tap to call</h3><p>Your number stays on screen everywhere, so nobody has to hunt for it.</p></div>
-        <div class="incl-item"><h3>Your reviews, up front</h3><p>We pull your best reviews from Google, Yelp and Angi and put them where new customers see them.</p></div>
-        <div class="incl-item"><h3>Inquiries straight to you</h3><p>Quote requests and questions land in your email with everything you need to call back.</p></div>
-        <div class="incl-item"><h3>A hiring page</h3><p>Applicants drop in a resume and it goes to your inbox. No job boards to check.</p></div>
-        <div class="incl-item"><h3>Listings that match</h3><p>We fix your Google listing and the rest so hours, phone and services line up everywhere.</p></div>
-      </div>
-    </div>
-  </section>
-
   <section class="sec" id="why">
     <div class="wrap">
       <div class="sec-head">
@@ -544,22 +388,21 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
       <p style="margin-top:28px"><a class="btn btn-solid" href="calculator.html">Try the calculator with your numbers</a></p>
     </div>
   </section>
-
-  <section class="sec" id="process">
+  <section class="sec" id="more">
     <div class="wrap">
       <div class="sec-head">
-        <h2>How it works</h2>
-        <p>You see the finished site before you pay for anything. Most of it happens without you lifting a finger.</p>
+        <h2>Look around</h2>
+        <p>Everything else is a click away.</p>
       </div>
-      <ol class="steps">
-        <li><h3>We take a look</h3><p>We review your current site and Google listing and tell you what's costing you customers.</p><p class="when">Free</p></li>
-        <li><h3>You see the new site</h3><p>We build it and text you a link. Open it on your phone and decide.</p><p class="when">About a week</p></li>
-        <li><h3>We switch it over</h3><p>We move it onto your web address. Your email keeps working the whole time.</p><p class="when">One morning</p></li>
-        <li><h3>We keep it level</h3><p>A small monthly plan covers updates, new reviews, hiring posts and listing fixes.</p><p class="when">Monthly</p></li>
-      </ol>
+      <div class="go-grid">
+        <a href="work.html"><h3>Selected work</h3><p>A full rebuild, start to finish, with before and after.</p></a>
+        <a href="ideas.html"><h3>Ideas from the studio</h3><p>Concepts we sketch for trades and service businesses.</p></a>
+        <a href="how-it-works.html"><h3>How it works</h3><p>The steps, what is included and common questions.</p></a>
+        <a href="pricing.html"><h3>Pricing</h3><p>Monthly plans and flat-rate projects.</p></a>
+        <a href="calculator.html"><h3>Calculator</h3><p>See what a better first impression could be worth.</p></a>
+      </div>
     </div>
   </section>
-
   <section class="sec" id="about">
     <div class="wrap founder">
       <h2>Straight to the top.</h2>
@@ -570,24 +413,6 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
       </div>
     </div>
   </section>
-
-  <section class="sec" id="questions">
-    <div class="wrap faq-grid">
-      <div class="side">
-        <h2>Questions</h2>
-        <p>Something else on your mind? Ask on a Zoom call or send us a message.</p>
-      </div>
-      <div class="faq">
-        <details><summary>Can we talk it over before deciding?<span class="pm"></span></summary><div class="ans">Yes. Book a Zoom call, a phone call or, if you're nearby, an in-person meeting. Pick what suits you in the form below and we'll set a time. We work with businesses anywhere, so it's usually Zoom.</div></details>
-        <details><summary>Will my business email keep working?<span class="pm"></span></summary><div class="ans">Yes. When we point your web address at the new site, we only change the settings for the website. Your email stays exactly where it is.</div></details>
-        <details><summary>Who owns the website?<span class="pm"></span></summary><div class="ans">You do. The site, your domain and the hosting account are in your name. We're added as a helper so we can make updates.</div></details>
-        <details><summary>I already pay GoDaddy or Wix. What happens to that?<span class="pm"></span></summary><div class="ans">You keep your domain and your email. Once the new site is live, you can cancel the website builder plan you no longer need.</div></details>
-        <details><summary>Do I have to write anything or take photos?<span class="pm"></span></summary><div class="ans">No. We write the site from what's already online about you and one short phone call. If you have photos of your work, send them over and we'll add them.</div></details>
-        <details><summary>How much does it cost?<span class="pm"></span></summary><div class="ans">It depends on your site. We'll give you a price after a quick look at your current site and what you pay for it now. Seeing a new version costs nothing. You can see our prices on the <a href="pricing.html" style="text-decoration:underline">pricing page</a>.</div></details>
-      </div>
-    </div>
-  </section>
-
   <section id="contact">
     <div class="wrap">
       <div class="contact">
@@ -625,7 +450,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 <footer>
   <div class="wrap foot-row">
     <span>&copy; 2026 Level. Working with businesses worldwide.</span>
-    <nav aria-label="Footer"><a href="#work">Work</a><a href="#process">Process</a><a href="pricing.html">Pricing</a><a href="calculator.html">Calculator</a><a href="#contact">Contact</a></nav>
+    <nav aria-label="Footer"><a href="work.html">Work</a><a href="ideas.html">Ideas</a><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a><a href="calculator.html">Calculator</a><a href="#contact">Contact</a></nav>
   </div>
   <div class="giant" aria-hidden="true">Level</div>
 </footer>
@@ -653,7 +478,7 @@ if (!still && window.Lenis) {
 
 // header state
 const top_ = document.getElementById("top");
-const stage = document.getElementById("stage");
+const stage = document.getElementById("stage") || (() => { const d = document.createElement("div"); d.innerHTML = '<div class="desk"></div><div class="phone"></div>'; return d; })();
 const desk = stage.querySelector(".desk"), phone = stage.querySelector(".phone");
 function onScroll() {
   const y = scrollY;
@@ -677,7 +502,7 @@ if ("IntersectionObserver" in window && !still) {
 // before / after slider
 const ba = document.getElementById("ba"), baRange = document.getElementById("ba-range");
 const setPos = v => { ba.style.setProperty("--pos", v + "%"); baRange.value = v; };
-baRange.addEventListener("input", () => setPos(baRange.value));
+if (baRange) baRange.addEventListener("input", () => setPos(baRange.value));
 
 onScroll();
 
@@ -717,6 +542,7 @@ form.addEventListener("submit", e => {
     p.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
     roof.setAttribute("fill","url(#"+b.dataset.k+")"); cap.textContent=b.dataset.t;});
   var g=document.getElementById("cg-pills"), gs=document.getElementById("cg-s"), gt=document.getElementById("cg-t");
+  if(!g) return;
   g.addEventListener("click",function(e){var b=e.target.closest("button"); if(!b) return;
     g.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});
     gt.textContent="You're hearing: "+b.textContent.toLowerCase(); gs.textContent=b.dataset.t;});
