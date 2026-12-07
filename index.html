@@ -312,6 +312,23 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 .idea.wide .hint{font-size:13.5px;color:var(--faint)}
 @media (max-width:860px){.idea.wide{grid-template-columns:1fr}.idea.wide .art{border-right:0;border-bottom:1px solid var(--line);min-height:280px}.idea.wide .art canvas{min-height:280px}}
 @media (max-width:860px){.ideas{grid-template-columns:1fr}.idea .art{aspect-ratio:auto;min-height:250px}}
+
+.menu-btn,.mm{display:none}
+@media (max-width:800px){
+ .nav .btn-ghost{display:none}
+ .menu-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:1px solid var(--line-2,#2a3144);border-radius:999px;background:transparent;color:var(--fg);font:500 14px var(--body,inherit);cursor:pointer}
+ .menu-btn i{width:14px;height:10px;position:relative;display:inline-block}
+ .menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .25s,top .25s}
+ .menu-btn i::before{top:1px}.menu-btn i::after{top:7px}
+ .menu-btn[aria-expanded=true] i::before{top:4px;transform:rotate(45deg)}
+ .menu-btn[aria-expanded=true] i::after{top:4px;transform:rotate(-45deg)}
+ .mm{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease;background:var(--bg);border-bottom:1px solid transparent}
+ .mm.open{grid-template-rows:1fr;border-bottom-color:var(--line)}
+ .mm-in{overflow:hidden;min-height:0}
+ .mm a{display:block;padding:16px max(18px,env(safe-area-inset-left,0px));font-size:18px;color:var(--fg);text-decoration:none;border-top:1px solid var(--line)}
+ .mm a small{color:var(--muted);font-size:14px;margin-left:8px}
+}
+@media (prefers-reduced-motion:reduce){.mm{transition:none}}
 </style>
 </head>
 <body>
@@ -328,10 +345,10 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
       <a href="#about">About</a>
       <a href="#questions">Questions</a>
       <a class="btn btn-ghost" href="pricing.html">Pricing</a>
-      <a class="btn btn-solid" href="#contact">Book a call</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mm"><i aria-hidden="true"></i>Menu</button><a class="btn btn-solid" href="#contact">Book a call</a>
     </nav>
   </div>
-</header>
+<div class="mm" id="mm"><div class="mm-in"><a href="#work">Work</a><a href="#process">How it works</a><a href="#about">About</a><a href="#questions">Questions</a><a href="pricing.html">Pricing</a><a href="calculator.html">Calculator</a></div></div></header>
 
 <main>
   <section class="hero">
@@ -749,6 +766,15 @@ form.addEventListener("submit", e => {
     ctx.globalAlpha=1}
   requestAnimationFrame(frame);
 })();
+</script>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('mm');if(!b||!m)return;
+function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);m.querySelectorAll('a').forEach(function(a){a.tabIndex=o?0:-1})}
+set(false);b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+document.addEventListener('click',function(e){if(!e.target.closest('.top'))set(false)});
+matchMedia('(min-width:801px)').addEventListener('change',function(){set(false)})})();
 </script>
 </body>
 </html>

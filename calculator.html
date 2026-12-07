@@ -377,6 +377,23 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 .nav .btn-ghost{color:var(--fg)}
 .nav .btn-ghost:hover{color:var(--fg)}
 @media (max-width:420px){.nav{gap:10px}.nav .btn{padding:0 14px}}
+
+.menu-btn,.mm{display:none}
+@media (max-width:800px){
+ .nav .btn-ghost{display:none}
+ .menu-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:1px solid var(--line-2,#2a3144);border-radius:999px;background:transparent;color:var(--fg);font:500 14px var(--body,inherit);cursor:pointer}
+ .menu-btn i{width:14px;height:10px;position:relative;display:inline-block}
+ .menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .25s,top .25s}
+ .menu-btn i::before{top:1px}.menu-btn i::after{top:7px}
+ .menu-btn[aria-expanded=true] i::before{top:4px;transform:rotate(45deg)}
+ .menu-btn[aria-expanded=true] i::after{top:4px;transform:rotate(-45deg)}
+ .mm{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease;background:var(--bg);border-bottom:1px solid transparent}
+ .mm.open{grid-template-rows:1fr;border-bottom-color:var(--line)}
+ .mm-in{overflow:hidden;min-height:0}
+ .mm a{display:block;padding:16px max(18px,env(safe-area-inset-left,0px));font-size:18px;color:var(--fg);text-decoration:none;border-top:1px solid var(--line)}
+ .mm a small{color:var(--muted);font-size:14px;margin-left:8px}
+}
+@media (prefers-reduced-motion:reduce){.mm{transition:none}}
 </style>
 </head>
 <body>
@@ -385,8 +402,8 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
       <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10.68 24.82A20 20 0 0 1 47.32 20" fill="none" stroke-width="5.5" stroke-linecap="round" style="stroke:var(--accent)"/><path d="M51.6 27.4 53.4 16.4 42.6 21.6Z" style="fill:var(--accent)"/><path d="M49.32 35.18A20 20 0 0 1 12.68 40" fill="none" stroke-width="5.5" stroke-linecap="round" style="stroke:var(--muted)"/><path d="M8.4 32.6 6.6 43.6 17.4 38.4Z" style="fill:var(--muted)"/></svg>
       Level
     </a>
-    <nav class="nav" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#process">Process</a><a href="index.html#about">About</a><a class="btn btn-ghost" href="pricing.html">Pricing</a><a class="btn btn-solid" href="index.html#contact">Book a call</a></nav>
-</div></header>
+    <nav class="nav" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#process">Process</a><a href="index.html#about">About</a><a class="btn btn-ghost" href="pricing.html">Pricing</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mm"><i aria-hidden="true"></i>Menu</button><a class="btn btn-solid" href="index.html#contact">Book a call</a></nav>
+</div><div class="mm" id="mm"><div class="mm-in"><a href="index.html#work">Work</a><a href="index.html#process">How it works</a><a href="index.html#about">About</a><a href="index.html#questions">Questions</a><a href="pricing.html">Pricing</a><a href="calculator.html">Calculator</a></div></div></header>
 <main>
 <section class="c-hero"><div class="wrap"><h1>What is a better first impression worth?</h1><p>Enter a few numbers about your business. We'll show a range of what more of the right inquiries could mean in a month. Nothing is saved or sent.</p></div></section>
 <div class="wrap calc">
@@ -427,5 +444,14 @@ const t=document.getElementById("top"),on=()=>t.classList.toggle("scrolled",scro
  }
  ['inq','job','close','chk'].forEach(function(i){$(i).addEventListener('input',calc)});calc();
 })();
+</script>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('mm');if(!b||!m)return;
+function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);m.querySelectorAll('a').forEach(function(a){a.tabIndex=o?0:-1})}
+set(false);b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+document.addEventListener('click',function(e){if(!e.target.closest('.top'))set(false)});
+matchMedia('(min-width:801px)').addEventListener('change',function(){set(false)})})();
 </script>
 </body></html>

@@ -341,6 +341,23 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 .nav .btn-ghost{color:var(--fg)}
 .nav .btn-ghost:hover{color:var(--fg)}
 @media (max-width:420px){.nav{gap:10px}.nav .btn{padding:0 14px}}
+
+.menu-btn,.mm{display:none}
+@media (max-width:800px){
+ .nav .btn-ghost{display:none}
+ .menu-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:1px solid var(--line-2,#2a3144);border-radius:999px;background:transparent;color:var(--fg);font:500 14px var(--body,inherit);cursor:pointer}
+ .menu-btn i{width:14px;height:10px;position:relative;display:inline-block}
+ .menu-btn i::before,.menu-btn i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .25s,top .25s}
+ .menu-btn i::before{top:1px}.menu-btn i::after{top:7px}
+ .menu-btn[aria-expanded=true] i::before{top:4px;transform:rotate(45deg)}
+ .menu-btn[aria-expanded=true] i::after{top:4px;transform:rotate(-45deg)}
+ .mm{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease;background:var(--bg);border-bottom:1px solid transparent}
+ .mm.open{grid-template-rows:1fr;border-bottom-color:var(--line)}
+ .mm-in{overflow:hidden;min-height:0}
+ .mm a{display:block;padding:16px max(18px,env(safe-area-inset-left,0px));font-size:18px;color:var(--fg);text-decoration:none;border-top:1px solid var(--line)}
+ .mm a small{color:var(--muted);font-size:14px;margin-left:8px}
+}
+@media (prefers-reduced-motion:reduce){.mm{transition:none}}
 </style>
 </head>
 <body>
@@ -349,8 +366,8 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
       <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10.68 24.82A20 20 0 0 1 47.32 20" fill="none" stroke-width="5.5" stroke-linecap="round" style="stroke:var(--accent)"/><path d="M51.6 27.4 53.4 16.4 42.6 21.6Z" style="fill:var(--accent)"/><path d="M49.32 35.18A20 20 0 0 1 12.68 40" fill="none" stroke-width="5.5" stroke-linecap="round" style="stroke:var(--muted)"/><path d="M8.4 32.6 6.6 43.6 17.4 38.4Z" style="fill:var(--muted)"/></svg>
       Level
     </a>
-    <nav class="nav" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#process">Process</a><a href="index.html#about">About</a><a class="btn btn-ghost" href="pricing.html" aria-current="page">Pricing</a><a class="btn btn-solid" href="index.html#contact">Book a call</a></nav>
-</div></header>
+    <nav class="nav" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#process">Process</a><a href="index.html#about">About</a><a class="btn btn-ghost" href="pricing.html" aria-current="page">Pricing</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mm"><i aria-hidden="true"></i>Menu</button><a class="btn btn-solid" href="index.html#contact">Book a call</a></nav>
+</div><div class="mm" id="mm"><div class="mm-in"><a href="index.html#work">Work</a><a href="index.html#process">How it works</a><a href="index.html#about">About</a><a href="index.html#questions">Questions</a><a href="pricing.html">Pricing</a><a href="calculator.html">Calculator</a></div></div></header>
 <main>
 <section class="p-hero"><div class="wrap"><h1>Fair prices. No surprises.</h1><p>We're a new studio, and we price like one. Every site has a monthly care plan, because we host it and look after it. New sites and refreshes are flat-rate, quoted before we start.</p></div></section>
 <section class="p-sec"><div class="wrap"><h2>Monthly care plans</h2><p class="sub">Every Level site is on one of these. It covers hosting and the ongoing work of keeping your site current. You keep your own domain and email.</p><div class="plans"><article class="plan"><h3>Essentials</h3><div class="price">$79<small>a month</small></div><p class="who">For sites that rarely change.</p><ul><li>Hosting, security, backups and uptime checks</li><li>Website leads sent to your inbox</li><li>2 small edits a month</li><li>Edits done within 3 business days</li></ul><a class="btn btn-ghost" href="index.html#contact">Book a free look</a></article><article class="plan pick"><span class="tagp">Most popular</span><h3>Growth</h3><div class="price">$149<small>a month</small></div><p class="who">For most businesses. Our most common plan.</p><ul><li>Everything in Essentials</li><li>Unlimited small edits</li><li>Edits done within 2 business days</li><li>Google Business Profile upkeep</li><li>New reviews added to your site monthly</li><li>Monthly report: visits, calls and form leads</li><li>One new section a quarter</li></ul><a class="btn btn-solid" href="index.html#contact">Book a free look</a></article><article class="plan"><h3>Partner</h3><div class="price">$299<small>a month</small></div><p class="who">For businesses that want steady growth.</p><ul><li>Everything in Growth</li><li>One new page a month</li><li>Edits done the same or next day</li><li>Quarterly strategy call on Zoom</li></ul><a class="btn btn-ghost" href="index.html#contact">Book a free look</a></article></div></div></section>
@@ -361,5 +378,14 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 <footer><div class="wrap foot-row"><span>&copy; 2026 Level. Prices are starting points; your quote is set after your free look.</span><nav aria-label="Footer"><a href="index.html#work">Work</a><a href="index.html#process">Process</a><a href="index.html#contact">Contact</a></nav></div><div class="giant" aria-hidden="true">Level</div></footer>
 <script>
 const t=document.getElementById("top"),on=()=>t.classList.toggle("scrolled",scrollY>20);addEventListener("scroll",on,{passive:true});on();
+</script>
+<script>
+(function(){var b=document.querySelector('.menu-btn'),m=document.getElementById('mm');if(!b||!m)return;
+function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);m.querySelectorAll('a').forEach(function(a){a.tabIndex=o?0:-1})}
+set(false);b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
+m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+document.addEventListener('click',function(e){if(!e.target.closest('.top'))set(false)});
+matchMedia('(min-width:801px)').addEventListener('change',function(){set(false)})})();
 </script>
 </body></html>
