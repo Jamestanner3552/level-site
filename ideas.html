@@ -371,6 +371,21 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 .go-grid p{margin:0!important}
 @media (hover:hover){.go-grid a:hover{padding-left:16px!important}.go-grid a:hover::after{transform:translateX(6px);color:var(--fg)}}
 @media (max-width:720px){.go-grid a{grid-template-columns:36px minmax(0,1fr) 24px;row-gap:6px}.go-grid p{grid-column:2/4;grid-row:2}}
+/* ---------- inner pages editorial pass ---------- */
+.sec-head h2,.p-sec h2{font-size:clamp(34px,4.4vw,64px);line-height:1.02;letter-spacing:-.03em}
+main,body{counter-reset:lvsec}
+.sec:not(:first-of-type) .sec-head h2,.p-sec > .wrap > h2{counter-increment:lvsec}
+.sec:not(:first-of-type) .sec-head h2::before,.p-sec > .wrap > h2::before{content:counter(lvsec,decimal-leading-zero);display:block;font:500 13px/1 var(--body);letter-spacing:.08em;color:var(--faint);margin-bottom:16px}
+#go .sec-head h2,#your-idea .sec-head h2{font-size:clamp(48px,7.4vw,118px);line-height:.96}
+#go .sec-head,#your-idea .sec-head{align-items:end}
+#go,#your-idea{border-top:1px solid var(--line)}
+/* pricing tiers as columns divided by hairlines, not floating cards */
+.plans{gap:0!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plan{background:none!important;border:0!important;border-radius:0!important;border-left:1px solid var(--line)!important;padding:36px 32px!important;position:relative}
+.plan:first-child{border-left:0!important;padding-left:0!important}
+.plan.pick{background:linear-gradient(180deg,rgba(70,88,255,.09),rgba(255,95,184,.03) 45%,transparent 75%)!important}
+.plan.pick::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,#4658ff,#ff5fb8)}
+@media (max-width:980px){.plan{border-left:0!important;border-top:1px solid var(--line)!important;padding:30px 0!important}.plan:first-child{border-top:0!important}.plan.pick{padding:30px 18px!important;margin:0 -18px}}
 /* ---------- motion system: wipes, word risers, row slides, page swipes ---------- */
 html.lv-m .lw{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .1em 0;margin:0 -.08em -.1em 0}
 html.lv-m .lw>span{display:inline-block;transform:translate3d(0,112%,0) rotate(2deg);transform-origin:0 100%;transition:transform 1.05s cubic-bezier(.19,1,.22,1);transition-delay:calc(var(--i,0) * 42ms)}
@@ -493,7 +508,7 @@ h1 .serif{font-size:1.08em;color:#d4d6e8}
   <section class="sec" id="your-idea">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Have a concept of your own?</h2>
+        <h2>Have a concept <span class="serif">of your own?</span></h2>
         <p>Tell us what you have in mind and we'll show you how it could come to life on your site.</p>
       </div>
       <a class="btn btn-solid" href="index.html#contact"><span class="dot"></span>Share your idea</a>
