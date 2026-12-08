@@ -39,7 +39,7 @@
   --accent:#e4e7ee;
   --accent-ink:#0a0d14;
   --accent-hi:#ffffff;
-  --glow:rgba(160,175,210,.12);
+  --glow:rgba(110,100,255,.14);
   --stage-a:#141a27;
   --stage-b:#0d111a;
   --field-hover:#3a4358;
@@ -124,7 +124,7 @@ p{margin:0}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);column-gap:clamp(32px,4vw,64px)}
 .hero-grid .kicker{margin-bottom:28px}
 .hstage{position:relative;margin:clamp(36px,6vw,56px) 0 clamp(8px,2vw,24px);aspect-ratio:1280/860;perspective:1600px}
-.hstage-glow{position:absolute;inset:-12% -8% -8% -8%;background:radial-gradient(60% 55% at 55% 45%,rgba(150,170,225,.22),transparent 70%);filter:blur(10px);pointer-events:none}
+.hstage-glow{position:absolute;inset:-12% -8% -8% -8%;background:radial-gradient(45% 50% at 40% 45%,rgba(70,88,255,.2),transparent 70%),radial-gradient(40% 45% at 70% 55%,rgba(255,95,184,.12),transparent 70%);filter:blur(10px);pointer-events:none}
 .win{position:absolute;left:0;top:0;width:92%;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line-2);
   box-shadow:0 40px 90px -30px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.03) inset;transform-origin:50% 100%;
   animation:stage-in 1.4s var(--ease) .35s both}
@@ -185,7 +185,7 @@ p{margin:0}
 .pipe-row strong{font-weight:500;font-size:16px}
 .pipe-row span.sub{color:var(--faint);font-size:14px;grid-column:1}
 .pipe-row .st{grid-row:1/3;grid-column:2;font-size:13px;padding:6px 11px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted);white-space:nowrap}
-.pipe-row .st.ok{color:var(--fg);background:rgba(160,175,210,.12);border-color:rgba(160,175,210,.35)}
+.pipe-row .st.ok{color:var(--fg);background:rgba(110,100,255,.14);border-color:rgba(160,175,210,.35)}
 @media (max-width:820px){.cr{grid-template-columns:1fr}}
 
 /* the level */
@@ -414,7 +414,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 .go-grid p{color:var(--muted);font-size:16px;margin:0}
 @media (max-width:980px){.go-grid{grid-template-columns:1fr}}
 /* ---------- arc hero ---------- */
-.ahero{--blue:#4658ff;--blue-2:#7b86ff;--pink:#ff5fb8;position:relative;overflow:hidden;isolation:isolate;min-height:calc(100svh - 72px);display:flex;margin-top:-72px;padding-top:72px;background:#05070d}
+.ahero{--blue:#4658ff;--blue-2:#7b86ff;--pink:#ff5fb8;position:relative;overflow:hidden;isolation:isolate;min-height:calc(100svh - 72px);display:flex;margin-top:-72px;padding-top:72px}
 /* faint blueprint grid */
 .agrid{position:absolute;inset:0;z-index:-3;pointer-events:none;
   background:
@@ -432,14 +432,14 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
           mask:radial-gradient(closest-side,transparent 74%,#000 82%,#000 90%,transparent 99%)}
 .arc i:nth-child(1){filter:blur(34px);opacity:.9}
 .arc i:nth-child(2){filter:blur(10px);opacity:.85}
-.arc i:nth-child(3){filter:blur(1.5px);opacity:.35;transform:scale(.995)}
+.arc i:nth-child(3){display:none}
 /* soft wash under the arc */
 .awash{position:absolute;z-index:-1;left:50%;top:10%;width:80vw;height:60vh;transform:translateX(-50%);pointer-events:none;
   background:radial-gradient(50% 50% at 50% 50%,rgba(150,80,255,.2),rgba(255,95,184,.06) 45%,transparent 70%);filter:blur(20px)}
 @keyframes arcIn{from{opacity:0;transform:translateX(-50%) translateY(-6%) scale(.94)}to{opacity:1;transform:translateX(-50%)}}
 @keyframes breathe{50%{opacity:.82;transform:translateX(-50%) scale(1.012)}}
 
-.ahero{--aline:rgba(255,255,255,.06)}
+.ahero{--aline:rgba(255,255,255,.035)}
 .astage{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5vh 20px 8vh}
 .akicker{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;margin:0 0 clamp(22px,4vh,40px);animation:afade .9s var(--ease) .2s both}
 .akicker i{width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 12px var(--pink)}
@@ -462,10 +462,6 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 .ashow{padding:clamp(40px,7vw,90px) 0 0}
 .ashow-k{color:var(--muted);font-size:14px;margin:0 0 8px;text-align:center}
 .ashow .hstage{max-width:980px;margin-inline:auto}
-/* pill header */
-.top,.top.scrolled{background:none;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;padding-top:12px}
-.top .wrap{height:58px;max-width:1180px;width:calc(100% - 24px);padding:0 8px 0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.09);background:rgba(14,18,30,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.top.scrolled .wrap{background:rgba(10,13,20,.82)}
 @media (max-width:720px){
   .arc{--d:175vw;top:calc(36svh - var(--d))}
   .word{width:86vw;font-size:15vw;margin-bottom:34px}
@@ -478,9 +474,40 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 .dec .c{transition:color .7s cubic-bezier(.2,.7,.2,1),text-shadow .9s ease,opacity .5s ease,filter .6s ease}
 .dec .c.s{color:#ff5fb8;text-shadow:0 0 22px rgba(255,95,184,.4);opacity:.85;filter:blur(.3px)}
 .dec .c.d{color:inherit;text-shadow:0 0 0 rgba(255,70,70,0);opacity:1;filter:none}
+/* ---------- Level theme: pink + blue, shared on every page ---------- */
+:root{--pink:#ff5fb8;--blue:#4658ff;--blue-2:#7b86ff;--glow:rgba(110,100,255,.14)}
+::selection{background:#c9b8ff;color:#05070d}
+.kicker i{background:var(--pink)!important;box-shadow:0 0 12px rgba(255,95,184,.8)!important}
+/* header: transparent bar, only the buttons float */
+.top,.top.scrolled{background:none!important;border-bottom-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding-top:10px}
+.top .wrap{height:60px}
+.top::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(10,13,20,.92),rgba(10,13,20,.6) 55%,rgba(10,13,20,0));opacity:0;transition:opacity .5s ease}
+.top.scrolled::before{opacity:1}
+
+.top .brand{text-shadow:0 1px 18px rgba(5,7,13,.6)}
+.top .btn,.top .menu-btn{backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
+.top .btn-ghost,.top .menu-btn{background:rgba(14,18,30,.42)!important;border:1px solid rgba(255,255,255,.12)!important}
+.top .btn-solid{background:rgba(238,240,245,.96);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 20px -10px rgba(0,0,0,.6)}
+/* footer + overflow polish */
+.foot-row nav{flex-wrap:wrap;column-gap:22px;row-gap:0}
+.foot-row a{white-space:nowrap}
+.ashow{overflow:hidden;overflow:clip}
+@media (max-width:720px){.ahero{min-height:auto;padding-bottom:24px}.astage{padding:8vh 20px 4vh}}
+/* every button: clean press with a soft pink + blue glow */
+.btn,.abtn,.menu-btn{-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.2,.7,.1,1),box-shadow .6s ease,background .3s ease,border-color .3s ease,color .3s ease}
+.btn:active,.abtn:active,.menu-btn:active,.btn.lv-press,.abtn.lv-press,.menu-btn.lv-press{transform:scale(.965);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 22px 2px rgba(123,134,255,.55),0 0 46px 6px rgba(255,95,184,.28)!important}
+@media (hover:hover){.btn:hover,.abtn:hover,.menu-btn:hover{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 0 28px -4px rgba(123,134,255,.45)}}
+.btn:focus-visible,.abtn:focus-visible,.menu-btn:focus-visible{outline:none;box-shadow:0 0 0 2px #05070d,0 0 0 4px rgba(123,134,255,.9)}
+/* pink + blue glow that rises as you near the bottom of the page */
+.lv-glow{position:fixed;left:0;right:0;bottom:0;height:80vh;z-index:-1;pointer-events:none;opacity:0;transform:translate3d(0,60px,0);will-change:opacity,transform;contain:strict}
+.lv-glow::before,.lv-glow::after{content:"";position:absolute;bottom:-30vh;width:85vw;height:85vh;border-radius:50%;filter:blur(90px);transform:translateZ(0)}
+.lv-glow::before{left:-15vw;background:radial-gradient(closest-side,rgba(70,88,255,.42),rgba(70,88,255,.16) 55%,rgba(70,88,255,0))}
+.lv-glow::after{right:-15vw;background:radial-gradient(closest-side,rgba(255,95,184,.34),rgba(255,95,184,.12) 55%,rgba(255,95,184,0))}
+@media (max-width:720px){.lv-glow::before,.lv-glow::after{width:130vw;height:70vh;filter:blur(60px)}.lv-glow::before{left:-55vw}.lv-glow::after{right:-55vw}}
 </style>
 </head>
 <body>
+<div class="lv-glow" aria-hidden="true"></div>
 
 <header class="top" id="top">
   <div class="wrap">
@@ -843,6 +870,22 @@ matchMedia('(min-width:801px)').addEventListener('change',function(){set(false)}
   var w=document.querySelector('.word');
   if(matchMedia('(hover:hover)').matches)w.addEventListener('mouseenter',function(){if(!w.querySelector('.s'))run(250)});
 })();
+</script>
+<script>
+/* Bottom glow: eases in as you approach the end of the page. */
+(function(){
+  var g=document.querySelector('.lv-glow'); if(!g)return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, cur=0, tgt=0, raf=0;
+  function target(){var d=document.documentElement,max=d.scrollHeight-innerHeight;var p=max<=40?1:scrollY/max;var t=Math.min(1,Math.max(0,(p-.55)/.45));return t*t*(3-2*t)}
+  function paint(){g.style.opacity=cur.toFixed(3);g.style.transform='translate3d(0,'+((1-cur)*60).toFixed(1)+'px,0)'}
+  function step(){cur+=(tgt-cur)*.08;if(Math.abs(tgt-cur)<.002)cur=tgt;paint();raf=cur!==tgt?requestAnimationFrame(step):0}
+  function on(){tgt=target();if(reduce){cur=tgt;paint();return}if(!raf)raf=requestAnimationFrame(step)}
+  addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();
+})();
+</script>
+<script>
+/* Tap glow: keep the glow for a moment after a tap so it is felt, then let it fade. */
+document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.btn,.abtn,.menu-btn');if(!b)return;b.classList.add('lv-press');setTimeout(function(){b.classList.remove('lv-press')},260)},{passive:true});
 </script>
 </body>
 </html>

@@ -37,7 +37,7 @@
   --accent:#e4e7ee;
   --accent-ink:#0a0d14;
   --accent-hi:#ffffff;
-  --glow:rgba(160,175,210,.12);
+  --glow:rgba(110,100,255,.14);
   --stage-a:#141a27;
   --stage-b:#0d111a;
   --field-hover:#3a4358;
@@ -366,9 +366,40 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 .dep .amt{font:600 clamp(26px,3vw,34px)/1 var(--display);font-stretch:112%;letter-spacing:-.03em;white-space:nowrap;margin-left:auto}
 .dep .btn{flex:none}
 @media (max-width:700px){.dep{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 16px;align-items:center}.dep .amt{margin-left:0}.dep .btn{grid-column:1/-1;width:100%}.foot-row nav{flex-wrap:wrap;row-gap:10px}}
+/* ---------- Level theme: pink + blue, shared on every page ---------- */
+:root{--pink:#ff5fb8;--blue:#4658ff;--blue-2:#7b86ff;--glow:rgba(110,100,255,.14)}
+::selection{background:#c9b8ff;color:#05070d}
+.kicker i{background:var(--pink)!important;box-shadow:0 0 12px rgba(255,95,184,.8)!important}
+/* header: transparent bar, only the buttons float */
+.top,.top.scrolled{background:none!important;border-bottom-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding-top:10px}
+.top .wrap{height:60px}
+.top::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(10,13,20,.92),rgba(10,13,20,.6) 55%,rgba(10,13,20,0));opacity:0;transition:opacity .5s ease}
+.top.scrolled::before{opacity:1}
+
+.top .brand{text-shadow:0 1px 18px rgba(5,7,13,.6)}
+.top .btn,.top .menu-btn{backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
+.top .btn-ghost,.top .menu-btn{background:rgba(14,18,30,.42)!important;border:1px solid rgba(255,255,255,.12)!important}
+.top .btn-solid{background:rgba(238,240,245,.96);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 20px -10px rgba(0,0,0,.6)}
+/* footer + overflow polish */
+.foot-row nav{flex-wrap:wrap;column-gap:22px;row-gap:0}
+.foot-row a{white-space:nowrap}
+.ashow{overflow:hidden;overflow:clip}
+@media (max-width:720px){.ahero{min-height:auto;padding-bottom:24px}.astage{padding:8vh 20px 4vh}}
+/* every button: clean press with a soft pink + blue glow */
+.btn,.abtn,.menu-btn{-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.2,.7,.1,1),box-shadow .6s ease,background .3s ease,border-color .3s ease,color .3s ease}
+.btn:active,.abtn:active,.menu-btn:active,.btn.lv-press,.abtn.lv-press,.menu-btn.lv-press{transform:scale(.965);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 22px 2px rgba(123,134,255,.55),0 0 46px 6px rgba(255,95,184,.28)!important}
+@media (hover:hover){.btn:hover,.abtn:hover,.menu-btn:hover{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 0 28px -4px rgba(123,134,255,.45)}}
+.btn:focus-visible,.abtn:focus-visible,.menu-btn:focus-visible{outline:none;box-shadow:0 0 0 2px #05070d,0 0 0 4px rgba(123,134,255,.9)}
+/* pink + blue glow that rises as you near the bottom of the page */
+.lv-glow{position:fixed;left:0;right:0;bottom:0;height:80vh;z-index:-1;pointer-events:none;opacity:0;transform:translate3d(0,60px,0);will-change:opacity,transform;contain:strict}
+.lv-glow::before,.lv-glow::after{content:"";position:absolute;bottom:-30vh;width:85vw;height:85vh;border-radius:50%;filter:blur(90px);transform:translateZ(0)}
+.lv-glow::before{left:-15vw;background:radial-gradient(closest-side,rgba(70,88,255,.42),rgba(70,88,255,.16) 55%,rgba(70,88,255,0))}
+.lv-glow::after{right:-15vw;background:radial-gradient(closest-side,rgba(255,95,184,.34),rgba(255,95,184,.12) 55%,rgba(255,95,184,0))}
+@media (max-width:720px){.lv-glow::before,.lv-glow::after{width:130vw;height:70vh;filter:blur(60px)}.lv-glow::before{left:-55vw}.lv-glow::after{right:-55vw}}
 </style>
 </head>
 <body>
+<div class="lv-glow" aria-hidden="true"></div>
 <header class="top" id="top"><div class="wrap">
     <a class="brand" href="index.html" aria-label="Level, back to top">
       <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10.68 24.82A20 20 0 0 1 47.32 20" fill="none" stroke-width="5.5" stroke-linecap="round" style="stroke:var(--accent)"/><path d="M51.6 27.4 53.4 16.4 42.6 21.6Z" style="fill:var(--accent)"/><path d="M49.32 35.18A20 20 0 0 1 12.68 40" fill="none" stroke-width="5.5" stroke-linecap="round" style="stroke:var(--muted)"/><path d="M8.4 32.6 6.6 43.6 17.4 38.4Z" style="fill:var(--muted)"/></svg>
@@ -394,5 +425,25 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 document.addEventListener('click',function(e){if(!e.target.closest('.top'))set(false)});
 matchMedia('(min-width:801px)').addEventListener('change',function(){set(false)})})();
+</script>
+<script>
+/* Bottom glow: eases in as you approach the end of the page. */
+(function(){
+  var g=document.querySelector('.lv-glow'); if(!g)return;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, cur=0, tgt=0, raf=0;
+  function target(){var d=document.documentElement,max=d.scrollHeight-innerHeight;var p=max<=40?1:scrollY/max;var t=Math.min(1,Math.max(0,(p-.55)/.45));return t*t*(3-2*t)}
+  function paint(){g.style.opacity=cur.toFixed(3);g.style.transform='translate3d(0,'+((1-cur)*60).toFixed(1)+'px,0)'}
+  function step(){cur+=(tgt-cur)*.08;if(Math.abs(tgt-cur)<.002)cur=tgt;paint();raf=cur!==tgt?requestAnimationFrame(step):0}
+  function on(){tgt=target();if(reduce){cur=tgt;paint();return}if(!raf)raf=requestAnimationFrame(step)}
+  addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();
+})();
+</script>
+<script>
+/* Tap glow: keep the glow for a moment after a tap so it is felt, then let it fade. */
+document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.btn,.abtn,.menu-btn');if(!b)return;b.classList.add('lv-press');setTimeout(function(){b.classList.remove('lv-press')},260)},{passive:true});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js"></script>
+<script>
+(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.Lenis)return;try{var l=new Lenis({lerp:.09,smoothWheel:true});(function r(t){l.raf(t);requestAnimationFrame(r)})(performance.now())}catch(_){}})();
 </script>
 </body></html>
