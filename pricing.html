@@ -397,6 +397,32 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 .go-grid p{margin:0!important}
 @media (hover:hover){.go-grid a:hover{padding-left:16px!important}.go-grid a:hover::after{transform:translateX(6px);color:var(--fg)}}
 @media (max-width:720px){.go-grid a{grid-template-columns:36px minmax(0,1fr) 24px;row-gap:6px}.go-grid p{grid-column:2/4;grid-row:2}}
+/* ---------- motion system: wipes, word risers, row slides, page swipes ---------- */
+html.lv-m .lw{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .1em 0;margin:0 -.08em -.1em 0}
+html.lv-m .lw>span{display:inline-block;transform:translate3d(0,112%,0) rotate(2deg);transform-origin:0 100%;transition:transform 1.05s cubic-bezier(.19,1,.22,1);transition-delay:calc(var(--i,0) * 42ms)}
+html.lv-m .lv-in .lw>span{transform:none}
+html.lv-m .lv-rise{opacity:0;transform:translate3d(0,26px,0);filter:blur(6px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.19,1,.22,1),filter .9s ease;transition-delay:var(--d,0ms)}
+html.lv-m .lv-rise.lv-in{opacity:1;transform:none;filter:none}
+html.lv-m .lv-row{opacity:0;transform:translate3d(-34px,0,0);transition:opacity .8s ease,transform 1s cubic-bezier(.19,1,.22,1);transition-delay:var(--d,0ms)}
+html.lv-m .lv-row.lv-in{opacity:1;transform:none}
+html.lv-m .lv-wipe{clip-path:inset(0 100% 0 0 round 12px);transform:translate3d(28px,0,0);transition:clip-path 1.25s cubic-bezier(.77,0,.18,1),transform 1.4s cubic-bezier(.19,1,.22,1);transition-delay:var(--d,0ms)}
+html.lv-m .lv-wipe.lv-in{clip-path:inset(0 0 0 0 round 12px);transform:none}
+html.lv-m .lv-wipe img{transform:scale(1.12);transition:transform 1.6s cubic-bezier(.19,1,.22,1)}
+html.lv-m .lv-wipe.lv-in img{transform:none}
+/* page swipe */
+.lv-pt{position:fixed;inset:0;z-index:9999;pointer-events:none;background:#0a0d14;transform:translate3d(-101%,0,0);visibility:hidden}
+.lv-pt::after{content:"";position:absolute;top:0;bottom:0;right:-2px;width:2px;background:linear-gradient(to bottom,#4658ff,#ff5fb8);box-shadow:0 0 24px 4px rgba(123,134,255,.55),0 0 60px 10px rgba(255,95,184,.25)}
+.lv-pt i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 clamp(28px,5vw,54px)/1 "Archivo",sans-serif;font-stretch:125%;letter-spacing:.5em;color:rgba(238,240,245,.08);font-style:normal;white-space:nowrap}
+html.pt-in .lv-pt{transform:none;visibility:visible}
+.lv-pt.go{visibility:visible;transform:none;transition:transform .55s cubic-bezier(.76,0,.24,1)}
+.lv-pt.out{visibility:visible;transform:translate3d(101%,0,0);transition:transform .75s cubic-bezier(.76,0,.24,1)}
+/* page kicker + serif accent on inner page titles */
+.pg-k{display:flex;align-items:center;gap:12px;margin:0 0 18px;font:500 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.pg-k b{font-weight:500;color:var(--fg)}
+.sec-head h1{font-size:clamp(46px,6.6vw,100px);line-height:.98;letter-spacing:-.035em}
+.sec-head .pg-k{grid-column:1/-1;flex-basis:100%;width:100%}
+.pg-k::before{content:"";width:28px;height:1px;background:linear-gradient(90deg,#4658ff,#ff5fb8)}
+h1 .serif{font-size:1.08em;color:#d4d6e8}
 /* every button: clean press with a soft pink + blue glow */
 .btn,.abtn,.menu-btn{-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.2,.7,.1,1),box-shadow .6s ease,background .3s ease,border-color .3s ease,color .3s ease}
 .btn:active,.abtn:active,.menu-btn:active,.btn.lv-press,.abtn.lv-press,.menu-btn.lv-press{transform:scale(.965);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 22px 2px rgba(123,134,255,.55),0 0 46px 6px rgba(255,95,184,.28)!important}
@@ -409,9 +435,11 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 .lv-glow::after{right:-15vw;background:radial-gradient(closest-side,rgba(255,95,184,.34),rgba(255,95,184,.12) 55%,rgba(255,95,184,0))}
 @media (max-width:720px){.lv-glow::before,.lv-glow::after{width:130vw;height:70vh;filter:blur(60px)}.lv-glow::before{left:-55vw}.lv-glow::after{right:-55vw}}
 </style>
+<script>try{if(sessionStorage.getItem("lvpt"))document.documentElement.classList.add("pt-in")}catch(e){}</script>
 </head>
 <body>
 <div class="lv-glow" aria-hidden="true"></div>
+<div class="lv-pt" aria-hidden="true"><i>LEVEL</i></div>
 <header class="top" id="top"><div class="wrap">
     <a class="brand" href="index.html" aria-label="Level, back to top">
       <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10.68 24.82A20 20 0 0 1 47.32 20" fill="none" stroke-width="5.5" stroke-linecap="round" style="stroke:var(--accent)"/><path d="M51.6 27.4 53.4 16.4 42.6 21.6Z" style="fill:var(--accent)"/><path d="M49.32 35.18A20 20 0 0 1 12.68 40" fill="none" stroke-width="5.5" stroke-linecap="round" style="stroke:var(--muted)"/><path d="M8.4 32.6 6.6 43.6 17.4 38.4Z" style="fill:var(--muted)"/></svg>
@@ -420,7 +448,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
     <nav class="nav" aria-label="Main"><a href="work.html">Work</a><a href="ideas.html">Studio</a><a href="how-it-works.html">How it works</a><a class="btn btn-ghost" href="pricing.html" aria-current="page">Pricing from $750</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mm"><i aria-hidden="true"></i>Menu</button><a class="btn btn-solid" href="index.html#contact">Book a call</a></nav>
 </div><div class="mm" id="mm"><div class="mm-in"><a href="work.html">Work</a><a href="ideas.html">Studio</a><a href="how-it-works.html">How it works</a><a href="index.html#about">About</a><a href="pricing.html" aria-current="page">Pricing</a><a href="calculator.html">Calculator</a></div></div></header>
 <main>
-<section class="p-hero"><div class="wrap"><h1>Fair prices. No surprises.</h1><p>We're a new studio, and we price like one. Every site has a monthly care plan, because we host it and look after it. New sites and refreshes are flat-rate, quoted before we start.</p></div></section>
+<section class="p-hero"><div class="wrap"><p class="pg-k"><b>04</b> Pricing</p><h1>Fair prices. <span class="serif">No surprises.</span></h1><p>We're a new studio, and we price like one. Every site has a monthly care plan, because we host it and look after it. New sites and refreshes are flat-rate, quoted before we start.</p></div></section>
 <section class="p-sec"><div class="wrap"><h2>Monthly care plans</h2><p class="sub">Every Level site is on one of these. It covers hosting and the ongoing work of keeping your site current, and you deal with the same person every time. You keep your own domain and email.</p><div class="plans"><article class="plan"><h3>Essentials</h3><div class="price">$79<small>a month</small></div><p class="who">For sites that rarely change.</p><ul><li>Hosting, security, backups and uptime checks</li><li>Website leads sent to your inbox</li><li>2 small edits a month</li><li>Edits done within 3 business days</li></ul><a class="btn btn-ghost" href="index.html#contact">Book a free look</a></article><article class="plan pick"><span class="tagp">Most popular</span><h3>Growth</h3><div class="price">$149<small>a month</small></div><p class="who">For most businesses. Our most common plan.</p><ul><li>Everything in Essentials</li><li>Unlimited small edits</li><li>Edits done within 2 business days</li><li>Google Business Profile upkeep</li><li>New reviews added to your site monthly</li><li>Monthly report: visits, calls and form leads</li><li>One new section a quarter</li></ul><a class="btn btn-solid" href="index.html#contact">Book a free look</a></article><article class="plan"><h3>Partner</h3><div class="price">$299<small>a month</small></div><p class="who">For businesses that want steady growth.</p><ul><li>Everything in Growth</li><li>One new page a month</li><li>Edits done the same or next day</li><li>Quarterly strategy call on Zoom</li></ul><a class="btn btn-ghost" href="index.html#contact">Book a free look</a></article></div></div></section>
 <section class="p-sec"><div class="wrap"><h2>New site or refresh</h2><p class="sub">Refreshes are for a site you already have. No website yet? The full site prices below are for brand new sites too, not just rebuilds. Refreshes are one flat price. Full sites start at the price shown and move up with the number of pages and features. Either way, you get the exact number after your free look, and we'll tell you honestly what you need.</p><div class="projects"><div class="proj"><h3>Refresh, small</h3><p>Fix the phone layout, speed, contact form and click-to-call, and update text and photos on up to 3 sections.</p><div class="amt">$750<small>About 3 days</small></div></div><div class="proj"><h3>Refresh, large</h3><p>Everything in small, plus a new homepage top section, a reviews section and up to 6 sections reworked.</p><div class="amt">$1,500<small>About 1 week</small></div></div><div class="proj"><h3>Full site: new or rebuilt</h3><p>A brand new website if you don't have one, or a full rebuild of your current site. Up to 6 pages, written for you and built for phones, with reviews, a lead form, Google listing cleanup and launch on your domain.</p><div class="amt">From $2,500<small>About 1 week</small></div></div><div class="proj"><h3>Full site, larger</h3><p>7 to 12 pages, or special features such as a booking flow or interactive tools.</p><div class="amt">$3,500 and up<small>2 to 3 weeks</small></div></div></div></div></section>
 <section class="p-sec"><div class="wrap"><h2>Add-ons</h2><p class="sub">Only if you want them.</p><div class="adds"><div class="add"><span>Extra page beyond your package</span><span>$250 each</span></div><div class="add"><span>Careers page with application form</span><span>$400</span></div><div class="add"><span>AI chat assistant that answers customer questions</span><span>$500 setup + $25 a month</span></div><div class="add"><span>Google Business Profile full cleanup</span><span>$300</span></div><div class="add"><span>Photos from a local photographer</span><span>At cost + 15%</span></div><div class="add"><span>Rush delivery, under 4 business days</span><span>+25%</span></div><div class="add"><span>Online shop: up to 10 products, secure checkout, pickup or shipping with printed labels</span><span>$750 setup</span></div><div class="add"><span>Playful scroll animation, a small detail that moves as visitors scroll</span><span>$300</span></div><div class="add"><span>Cinematic scroll hero: your footage plays as visitors scroll, with big layered headlines</span><span>$1,200 + footage</span></div></div></div></section>
@@ -458,5 +486,59 @@ document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.ta
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js"></script>
 <script>
 (function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches||!window.Lenis)return;try{var l=new Lenis({lerp:.09,smoothWheel:true});(function r(t){l.raf(t);requestAnimationFrame(r)})(performance.now())}catch(_){}})();
+</script>
+<script>
+/* Motion system: page swipes between pages, and wipes/risers/slides as sections come into view. */
+(function(){
+  var html=document.documentElement, still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* ---- page swipe ---- */
+  var pt=document.querySelector('.lv-pt');
+  function clearIn(){try{sessionStorage.removeItem('lvpt')}catch(e){}}
+  if(pt&&html.classList.contains('pt-in')){
+    clearIn();
+    requestAnimationFrame(function(){requestAnimationFrame(function(){pt.classList.add('out');html.classList.remove('pt-in');setTimeout(function(){pt.classList.remove('out')},800)})});
+  }
+  addEventListener('pageshow',function(e){if(e.persisted&&pt){pt.className='lv-pt';html.classList.remove('pt-in')}});
+  if(pt&&!still)document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    if(a.target&&a.target!=='_self'||a.hasAttribute('download'))return;
+    var u; try{u=new URL(a.href,location.href)}catch(_){return}
+    if(u.origin!==location.origin||!/(\.html|\/)$/.test(u.pathname))return;
+    if(u.pathname===location.pathname&&u.hash)return;
+    e.preventDefault(); try{sessionStorage.setItem('lvpt','1')}catch(_){}
+    pt.classList.add('go'); setTimeout(function(){location.href=u.href},560);
+  });
+  /* ---- section reveals ---- */
+  if(still||!('IntersectionObserver' in window))return;
+  html.classList.add('lv-m');
+  var skip='.top,.mm,.ahero,.lv-pt,footer,.hero';
+  function ok(el){return !el.closest(skip)&&!el.closest('.lv-rise,.lv-row,.lv-wipe,.lv-split')}
+  function split(el){
+    var i=0; (function walk(n){
+      [].slice.call(n.childNodes).forEach(function(c){
+        if(c.nodeType===3){var parts=c.textContent.split(/(\s+)/),f=document.createDocumentFragment();
+          parts.forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}
+            var w=document.createElement('span');w.className='lw';var s=document.createElement('span');s.textContent=p;s.style.setProperty('--i',i++);w.appendChild(s);f.appendChild(w)});
+          c.parentNode.replaceChild(f,c)}
+        else if(c.nodeType===1&&!/^(SVG|BR|IMG)$/i.test(c.tagName))walk(c);
+      })})(el);
+    el.classList.add('lv-split');
+  }
+  var targets=[];
+  document.querySelectorAll('h1,h2').forEach(function(h){if(ok(h)&&!h.querySelector('.dec')){split(h);targets.push(h)}});
+  document.querySelectorAll('.sec-head p,.p-hero p,.c-hero p,.pg-k').forEach(function(p){if(ok(p)){p.classList.add('lv-rise');p.style.setProperty('--d',p.classList.contains('pg-k')?'0ms':'220ms');targets.push(p)}});
+  document.querySelectorAll('.go-grid a,details,dl>div,main li,.sec li').forEach(function(r){if(!ok(r))return;var n=[].indexOf.call(r.parentNode.children,r);r.classList.add('lv-row');r.style.setProperty('--d',Math.min(n,7)*70+'ms');targets.push(r)});
+  document.querySelectorAll('main img,main figure,main video,.quote,table,main form,.sec form').forEach(function(m){
+    if(!ok(m)||m.closest('a.lv-row,.stage,.hstage,.compare,.desk,.phone'))return;
+    if(m.tagName==='IMG'&&(m.closest('figure')||m.getBoundingClientRect().width<160))return;
+    var media=/^(IMG|VIDEO)$/.test(m.tagName)||(m.tagName==='FIGURE'&&!m.classList.contains('quote')&&m.querySelector('img,video'));
+    m.classList.add(media?'lv-wipe':'lv-rise');targets.push(m)});
+  document.querySelectorAll('.sec .wrap>*,.p-sec .wrap>*,.c-hero .wrap>*,section .wrap>*').forEach(function(b,k){
+    if(!ok(b)||b.matches('.sec-head,h1,h2,.lv-split')||b.querySelector('.lv-split,.lv-rise,.lv-row,.lv-wipe,.stage,.hstage,canvas'))return;
+    if(b.matches('.stage,.hstage'))return;
+    var n=[].indexOf.call(b.parentNode.children,b);b.classList.add('lv-rise');b.style.setProperty('--d',Math.min(n,4)*90+'ms');targets.push(b)});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('lv-in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+  targets.forEach(function(t){io.observe(t)});
+})();
 </script>
 </body></html>
