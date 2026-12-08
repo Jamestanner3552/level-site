@@ -413,6 +413,10 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 .go-grid h3{font-size:21px;margin-bottom:8px}
 .go-grid p{color:var(--muted);font-size:16px;margin:0}
 @media (max-width:980px){.go-grid{grid-template-columns:1fr}}
+/* ---------- text decode: red scramble that settles into the words ---------- */
+.dec .g{color:#ff3b3b;text-shadow:0 0 18px rgba(255,59,59,.45)}
+.dec .g.x{display:inline-block;transform:skewX(-8deg) translateY(-.02em);filter:blur(.4px)}
+.dec.go{cursor:default}
 </style>
 </head>
 <body>
@@ -421,7 +425,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
   <div class="wrap">
     <a class="brand" href="#" aria-label="Level, home">
       <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10.68 24.82A20 20 0 0 1 47.32 20" fill="none" stroke-width="5.5" stroke-linecap="round" style="stroke:var(--accent)"/><path d="M51.6 27.4 53.4 16.4 42.6 21.6Z" style="fill:var(--accent)"/><path d="M49.32 35.18A20 20 0 0 1 12.68 40" fill="none" stroke-width="5.5" stroke-linecap="round" style="stroke:var(--muted)"/><path d="M8.4 32.6 6.6 43.6 17.4 38.4Z" style="fill:var(--muted)"/></svg>
-      Level
+      <span class="dec" data-dec-delay="150">Level</span>
     </a>
     <nav class="nav" aria-label="Main"><a href="work.html">Work</a><a href="ideas.html">Studio</a><a href="how-it-works.html">How it works</a><a class="btn btn-ghost" href="pricing.html">Pricing from $750</a><button class="menu-btn" type="button" aria-expanded="false" aria-controls="mm"><i aria-hidden="true"></i>Menu</button><a class="btn btn-solid" href="#contact">Book a call</a></nav>
   </div>
@@ -433,9 +437,9 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
       <div class="hero-grid">
       <p class="kicker fade"><i></i>Website redesigns for businesses, wherever you are</p>
       <h1 aria-label="Your work is solid. Your website should be too.">
-        <span class="ln" aria-hidden="true"><span>Your work</span></span>
-        <span class="ln" aria-hidden="true"><span>is solid.</span></span>
-        <span class="ln" aria-hidden="true"><span class="dim">Your site should be too.</span></span>
+        <span class="ln" aria-hidden="true"><span class="dec" data-dec-delay="700">Your work</span></span>
+        <span class="ln" aria-hidden="true"><span class="dec" data-dec-delay="1050">is solid.</span></span>
+        <span class="ln" aria-hidden="true"><span class="dim dec" data-dec-delay="1400">Your site should be too.</span></span>
       </h1>
       <div class="hstage" role="img" aria-label="A website before and after a Level rebuild, shown on a laptop with the phone version in front">
         <div class="hstage-glow"></div>
@@ -715,6 +719,39 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
 document.addEventListener('click',function(e){if(!e.target.closest('.top'))set(false)});
 matchMedia('(min-width:801px)').addEventListener('change',function(){set(false)})})();
+</script>
+<script>
+/* Text decode: each letter flickers through red glyphs, then locks in left to right. */
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce)return;
+  var U='ABCDEFGHKNOPRSUVXYZ',L='abcdeghknopqrsuvxyz';
+  function run(el,delay){
+    if(el._running)return; el._running=true;
+    var text=el.getAttribute('data-text')||el.textContent; el.setAttribute('data-text',text);
+    var n=text.length, start=performance.now(), per=38, hold=260+(delay||0);
+    function frame(t){
+      var e=t-start, out='', done=true;
+      for(var i=0;i<n;i++){
+        var c=text[i];
+        if(c===' '){out+=' ';continue}
+        if(e>hold+i*per){out+=c.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+        else{done=false;var set=/[a-z]/.test(c)?L:/[A-Z]/.test(c)?U:null;var r=set?set[(Math.random()*set.length)|0]:c;
+          out+='<span class="g'+(Math.random()<.3?' x':'')+'">'+r.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>'}
+      }
+      el.innerHTML=out;
+      if(!done)requestAnimationFrame(frame); else {el.textContent=text; el._running=false}
+    }
+    requestAnimationFrame(frame);
+  }
+  var els=document.querySelectorAll('.dec');
+  els.forEach(function(el){
+    el.setAttribute('data-text',el.textContent);
+    run(el,+(el.getAttribute('data-dec-delay')||0));
+    var host=el.closest('.ln')||el.closest('.brand');
+    if(host&&window.matchMedia('(hover:hover)').matches){host.addEventListener('mouseenter',function(){run(el,0)})}
+  });
+})();
 </script>
 </body>
 </html>
