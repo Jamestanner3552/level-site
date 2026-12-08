@@ -425,7 +425,7 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 
 /* the glowing arc: a ring whose lower half lights up, centered above the page */
 .arc{position:absolute;z-index:-2;left:50%;--d:max(118vw,1300px);top:calc(56svh - var(--d));width:var(--d);aspect-ratio:1;transform:translateX(-50%);pointer-events:none;
-  animation:arcIn 1.8s var(--ease) both, breathe 7s ease-in-out 1.8s infinite}
+  animation:arcIn 1.8s var(--ease) both}
 .arc i{position:absolute;inset:0;border-radius:50%;
   background:conic-gradient(from 0deg,transparent 0 100deg,rgba(255,255,255,.95) 122deg,var(--blue-2) 138deg,var(--blue) 152deg,#a04bff 166deg,var(--pink) 180deg,#a04bff 194deg,var(--blue) 208deg,var(--blue-2) 222deg,rgba(255,255,255,.95) 238deg,transparent 260deg 360deg);
   -webkit-mask:radial-gradient(closest-side,transparent 74%,#000 82%,#000 90%,transparent 99%);
@@ -437,7 +437,10 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 .awash{position:absolute;z-index:-1;left:50%;top:10%;width:80vw;height:60vh;transform:translateX(-50%);pointer-events:none;
   background:radial-gradient(50% 50% at 50% 50%,rgba(150,80,255,.2),rgba(255,95,184,.06) 45%,transparent 70%);filter:blur(20px)}
 @keyframes arcIn{from{opacity:0;transform:translateX(-50%) translateY(-6%) scale(.94)}to{opacity:1;transform:translateX(-50%)}}
-@keyframes breathe{50%{opacity:.82;transform:translateX(-50%) scale(1.012)}}
+@keyframes breathe{0%,100%{opacity:.78;transform:scale(1)}50%{opacity:1;transform:scale(1.018)}}
+@keyframes breathe2{0%,100%{opacity:.72}50%{opacity:.92}}
+.arc i:nth-child(1){animation:breathe 6.5s ease-in-out 1.8s infinite;will-change:opacity,transform}
+.arc i:nth-child(2){animation:breathe2 6.5s ease-in-out 1.8s infinite}
 
 .ahero{--aline:rgba(255,255,255,.035)}
 .astage{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5vh 20px 8vh}
