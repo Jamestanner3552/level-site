@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Level — hero concept: arc</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#05070d;--fg:#eef0f5;--muted:#9aa1b2;--faint:#5d6577;--line:rgba(255,255,255,.06);
+  --blue:#4658ff;--blue-2:#7b86ff;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* ---------- frame ---------- */
+.hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;display:flex;flex-direction:column}
+
+/* faint blueprint grid */
+.grid{position:absolute;inset:0;z-index:-3;pointer-events:none;
+  background:
+    linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 25%,
+    linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/12.5% 100%;
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 45%,#000 30%,transparent 85%);
+          mask-image:radial-gradient(70% 60% at 50% 45%,#000 30%,transparent 85%)}
+
+/* the glowing arc: a ring whose lower half lights up, centered above the page */
+.arc{position:absolute;z-index:-2;left:50%;--d:max(118vw,1300px);top:calc(56svh - var(--d));width:var(--d);aspect-ratio:1;transform:translateX(-50%);pointer-events:none;
+  animation:arcIn 1.8s var(--ease) both, breathe 7s ease-in-out 1.8s infinite}
+.arc i{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 100deg,rgba(255,255,255,.95) 122deg,var(--blue-2) 140deg,var(--blue) 160deg,#2b36d8 180deg,var(--blue) 200deg,var(--blue-2) 220deg,rgba(255,255,255,.95) 238deg,transparent 260deg 360deg);
+  -webkit-mask:radial-gradient(closest-side,transparent 74%,#000 82%,#000 90%,transparent 99%);
+          mask:radial-gradient(closest-side,transparent 74%,#000 82%,#000 90%,transparent 99%)}
+.arc i:nth-child(1){filter:blur(34px);opacity:.9}
+.arc i:nth-child(2){filter:blur(10px);opacity:.85}
+.arc i:nth-child(3){filter:blur(1.5px);opacity:.35;transform:scale(.995)}
+/* soft wash under the arc */
+.wash{position:absolute;z-index:-1;left:50%;top:10%;width:80vw;height:60vh;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(70,88,255,.18),transparent 70%);filter:blur(20px)}
+@keyframes arcIn{from{opacity:0;transform:translateX(-50%) translateY(-6%) scale(.94)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes breathe{50%{opacity:.82;transform:translateX(-50%) scale(1.012)}}
+
+/* ---------- pill nav ---------- */
+.nav{position:relative;z-index:5;margin:max(14px,env(safe-area-inset-top)) auto 0;width:min(1180px,calc(100% - 28px));
+  display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px;padding:0 10px 0 20px;border-radius:999px;
+  background:rgba(14,18,30,.55);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  animation:fade .9s var(--ease) .2s both}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:650 18px/1 var(--display);font-stretch:120%;letter-spacing:-.02em}
+.brand svg{width:24px;height:24px}
+.links{display:flex;gap:4px}
+.links a{font-size:14px;text-decoration:none;color:var(--muted);padding:8px 16px;border-radius:999px;transition:color .25s,background .25s}
+.links a:hover{color:var(--fg)}
+.links a.on{background:var(--fg);color:#05070d;font-weight:500}
+.nav .call{font:500 14px/1 var(--body);text-decoration:none;padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.14);transition:background .25s}
+.nav .call:hover{background:rgba(255,255,255,.08)}
+@media (max-width:720px){.links{display:none}}
+
+/* ---------- center stack ---------- */
+.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4vh 20px 6vh}
+.word{display:flex;justify-content:space-between;width:min(84vw,1080px);margin:0 0 clamp(36px,6vh,72px);
+  font:800 clamp(64px,15.5vw,210px)/.86 var(--display);font-stretch:125%;letter-spacing:0;color:#fff;
+  text-shadow:0 0 40px rgba(123,134,255,.35)}
+.word span{display:inline-block;animation:rise 1.2s var(--ease) both}
+.word span:nth-child(2){animation-delay:.08s}.word span:nth-child(3){animation-delay:.16s}.word span:nth-child(4){animation-delay:.24s}.word span:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(30%);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+/* decode glyphs while a letter is scrambling */
+.word span.s{color:var(--blue-2);text-shadow:0 0 30px rgba(70,88,255,.7)}
+.word span{transition:color .8s var(--ease),text-shadow 1s ease}
+
+h1{margin:0;font:600 clamp(26px,3.6vw,44px)/1.1 var(--display);font-stretch:110%;letter-spacing:-.03em;max-width:18ch;animation:fade 1s var(--ease) .9s both}
+h1 .dim{color:var(--faint)}
+.lede{margin:16px auto 0;max-width:34em;color:var(--muted);font-size:clamp(15px,1.3vw,17px);animation:fade 1s var(--ease) 1.05s both}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px;animation:fade 1s var(--ease) 1.2s both}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 26px;min-width:170px;border-radius:999px;font:500 15px/1 var(--body);text-decoration:none;transition:transform .2s var(--ease),box-shadow .3s,background .3s}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:#fff;color:#05070d}
+.btn.solid:hover{box-shadow:0 0 0 6px rgba(255,255,255,.08)}
+.btn.glow{color:#fff;background:linear-gradient(180deg,#2e3cff,#1a22b8);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 40px -8px rgba(70,88,255,.7)}
+.btn.glow:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 50px -6px rgba(70,88,255,.9)}
+.small{margin-top:22px;font-size:13px;color:var(--faint);animation:fade 1s var(--ease) 1.35s both}
+.small b{color:var(--muted);font-weight:500}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+@media (max-width:720px){
+  .arc{--d:175vw;top:calc(36svh - var(--d))}
+  .word{width:86vw;font-size:15vw;margin-bottom:34px}
+  .btn{min-width:0;flex:1 1 140px}
+  .ctas{width:100%;max-width:360px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.note{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font-size:12px;color:var(--faint);background:rgba(5,7,13,.7);padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.06)}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="arc" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wash" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="../index.html" aria-label="Level, home">
+      <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M10.68 24.82A20 20 0 0 1 47.32 20" fill="none" stroke-width="5.5" stroke-linecap="round" stroke="#e4e7ee"/><path d="M51.6 27.4 53.4 16.4 42.6 21.6Z" fill="#e4e7ee"/><path d="M49.32 35.18A20 20 0 0 1 12.68 40" fill="none" stroke-width="5.5" stroke-linecap="round" stroke="#9aa1b2"/><path d="M8.4 32.6 6.6 43.6 17.4 38.4Z" fill="#9aa1b2"/></svg>
+      Level
+    </a>
+    <div class="links"><a class="on" href="#">Home</a><a href="../work.html">Work</a><a href="../how-it-works.html">How it works</a><a href="../pricing.html">Pricing</a></div>
+    <a class="call" href="../index.html#contact">Book a call</a>
+  </nav>
+
+  <div class="stage">
+    <div class="word" aria-label="Level"><span aria-hidden="true">L</span><span aria-hidden="true">E</span><span aria-hidden="true">V</span><span aria-hidden="true">E</span><span aria-hidden="true">L</span></div>
+    <h1>Your work is solid. <span class="dim">Your site should be too.</span></h1>
+    <p class="lede">Level rebuilds websites for businesses of every kind. Fast on every phone, your real reviews up front, and every inquiry sent straight to you.</p>
+    <div class="ctas">
+      <a class="btn solid" href="../index.html#contact">Get a free look</a>
+      <a class="btn glow" href="../work.html">See the work</a>
+    </div>
+    <p class="small"><b>Free first look</b> · nothing to pay until you love it</p>
+  </div>
+</section>
+<div class="note">Hero concept · not live on the main page</div>
+
+<script>
+/* LEVEL wordmark: each letter cycles through soft blue glyphs, then settles to white. */
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var G='ABCDEGHKNOPRSUVXZ', spans=[].slice.call(document.querySelectorAll('.word span'));
+  function run(delay){
+    var start=performance.now(), last=0;
+    spans.forEach(function(s){s.dataset.ch=s.dataset.ch||s.textContent; s.classList.add('s')});
+    function frame(t){
+      var e=t-start, left=0, swap=t-last>110; if(swap)last=t;
+      spans.forEach(function(s,i){
+        if(!s.classList.contains('s'))return;
+        if(e>delay+i*180){s.textContent=s.dataset.ch;s.classList.remove('s')}
+        else{left++; if(swap)s.textContent=G[(Math.random()*G.length)|0]}
+      });
+      if(left)requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+  run(700);
+  var w=document.querySelector('.word');
+  if(matchMedia('(hover:hover)').matches)w.addEventListener('mouseenter',function(){if(!w.querySelector('.s'))run(250)});
+})();
+</script>
+</body>
+</html>
