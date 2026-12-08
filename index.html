@@ -413,10 +413,10 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 .go-grid h3{font-size:21px;margin-bottom:8px}
 .go-grid p{color:var(--muted);font-size:16px;margin:0}
 @media (max-width:980px){.go-grid{grid-template-columns:1fr}}
-/* ---------- text decode: red scramble that settles into the words ---------- */
-.dec .g{color:#ff3b3b;text-shadow:0 0 18px rgba(255,59,59,.45)}
-.dec .g.x{display:inline-block;transform:skewX(-8deg) translateY(-.02em);filter:blur(.4px)}
-.dec.go{cursor:default}
+/* ---------- text decode: soft red scramble that settles into the words ---------- */
+.dec .c{transition:color .7s cubic-bezier(.2,.7,.2,1),text-shadow .9s ease,opacity .5s ease,filter .6s ease}
+.dec .c.s{color:#ff4646;text-shadow:0 0 22px rgba(255,70,70,.35);opacity:.85;filter:blur(.3px)}
+.dec .c.d{color:inherit;text-shadow:0 0 0 rgba(255,70,70,0);opacity:1;filter:none}
 </style>
 </head>
 <body>
@@ -437,9 +437,9 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
       <div class="hero-grid">
       <p class="kicker fade"><i></i>Website redesigns for businesses, wherever you are</p>
       <h1 aria-label="Your work is solid. Your website should be too.">
-        <span class="ln" aria-hidden="true"><span class="dec" data-dec-delay="700">Your work</span></span>
-        <span class="ln" aria-hidden="true"><span class="dec" data-dec-delay="1050">is solid.</span></span>
-        <span class="ln" aria-hidden="true"><span class="dim dec" data-dec-delay="1400">Your site should be too.</span></span>
+        <span class="ln" aria-hidden="true"><span class="dec" data-dec-delay="900">Your work</span></span>
+        <span class="ln" aria-hidden="true"><span class="dec" data-dec-delay="1500">is solid.</span></span>
+        <span class="ln" aria-hidden="true"><span class="dim dec" data-dec-delay="2100">Your site should be too.</span></span>
       </h1>
       <div class="hstage" role="img" aria-label="A website before and after a Level rebuild, shown on a laptop with the phone version in front">
         <div class="hstage-glow"></div>
@@ -721,35 +721,39 @@ document.addEventListener('click',function(e){if(!e.target.closest('.top'))set(f
 matchMedia('(min-width:801px)').addEventListener('change',function(){set(false)})})();
 </script>
 <script>
-/* Text decode: each letter flickers through red glyphs, then locks in left to right. */
+/* Text decode: letters drift through soft red glyphs, then settle into the real words left to right. */
 (function(){
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce)return;
-  var U='ABCDEFGHKNOPRSUVXYZ',L='abcdeghknopqrsuvxyz';
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var U='ABCDEGHKNOPRSUVXZ',L='abcdeghknopqrsuvxz';
+  function pick(c){var set=/[a-z]/.test(c)?L:/[A-Z]/.test(c)?U:null;return set?set[(Math.random()*set.length)|0]:c}
   function run(el,delay){
     if(el._running)return; el._running=true;
-    var text=el.getAttribute('data-text')||el.textContent; el.setAttribute('data-text',text);
-    var n=text.length, start=performance.now(), per=38, hold=260+(delay||0);
+    var text=el.getAttribute('data-text'); el.textContent='';
+    var cells=[];
+    for(var i=0;i<text.length;i++){
+      var c=text[i];
+      if(c===' '){el.appendChild(document.createTextNode(' '));continue}
+      var sp=document.createElement('span'); sp.className='c s'; sp.textContent=pick(c);
+      el.appendChild(sp); cells.push({el:sp,ch:c,done:false});
+    }
+    var start=performance.now(), hold=520+(delay||0), per=85, tick=110, last=0;
     function frame(t){
-      var e=t-start, out='', done=true;
-      for(var i=0;i<n;i++){
-        var c=text[i];
-        if(c===' '){out+=' ';continue}
-        if(e>hold+i*per){out+=c.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
-        else{done=false;var set=/[a-z]/.test(c)?L:/[A-Z]/.test(c)?U:null;var r=set?set[(Math.random()*set.length)|0]:c;
-          out+='<span class="g'+(Math.random()<.3?' x':'')+'">'+r.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>'}
+      var e=t-start, left=0, swap=t-last>tick; if(swap)last=t;
+      for(var k=0;k<cells.length;k++){
+        var cl=cells[k]; if(cl.done)continue;
+        if(e>hold+k*per){cl.done=true;cl.el.textContent=cl.ch;cl.el.className='c d'}
+        else{left++; if(swap&&Math.random()<.6)cl.el.textContent=pick(cl.ch)}
       }
-      el.innerHTML=out;
-      if(!done)requestAnimationFrame(frame); else {el.textContent=text; el._running=false}
+      if(left)requestAnimationFrame(frame);
+      else setTimeout(function(){el.textContent=text;el._running=false},950);
     }
     requestAnimationFrame(frame);
   }
-  var els=document.querySelectorAll('.dec');
-  els.forEach(function(el){
+  document.querySelectorAll('.dec').forEach(function(el){
     el.setAttribute('data-text',el.textContent);
     run(el,+(el.getAttribute('data-dec-delay')||0));
     var host=el.closest('.ln')||el.closest('.brand');
-    if(host&&window.matchMedia('(hover:hover)').matches){host.addEventListener('mouseenter',function(){run(el,0)})}
+    if(host&&matchMedia('(hover:hover)').matches)host.addEventListener('mouseenter',function(){run(el,0)});
   });
 })();
 </script>
