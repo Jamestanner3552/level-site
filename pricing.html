@@ -363,16 +363,21 @@ footer{margin-top:clamp(80px,10vw,140px);border-top:1px solid var(--line);overfl
 :root{--pink:#ff5fb8;--blue:#4658ff;--blue-2:#7b86ff;--glow:rgba(110,100,255,.14)}
 ::selection{background:#c9b8ff;color:#05070d}
 .kicker i{background:var(--pink)!important;box-shadow:0 0 12px rgba(255,95,184,.8)!important}
-/* header: transparent bar, only the buttons float */
-.top,.top.scrolled{background:none!important;border-bottom-color:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding-top:10px}
-.top .wrap{height:60px}
-.top::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(10,13,20,.92),rgba(10,13,20,.6) 55%,rgba(10,13,20,0));opacity:0;transition:opacity .5s ease}
-.top.scrolled::before{opacity:1}
-
-.top .brand{text-shadow:0 1px 18px rgba(5,7,13,.6)}
-.top .btn,.top .menu-btn{backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%)}
-.top .btn-ghost,.top .menu-btn{background:rgba(14,18,30,.42)!important;border:1px solid rgba(255,255,255,.12)!important}
-.top .btn-solid{background:rgba(238,240,245,.96);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 20px -10px rgba(0,0,0,.6)}
+/* header: no bar at all, just floating Liquid Glass capsules */
+.top,.top.scrolled{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding-top:10px}
+.top::before,.top::after{content:none!important;display:none!important}
+.top .wrap{height:62px}
+.top .brand,.top .nav{position:relative;isolation:isolate;border-radius:16px;
+  background:linear-gradient(140deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 45%,rgba(255,255,255,.07));
+  backdrop-filter:blur(20px) saturate(185%) brightness(1.08);-webkit-backdrop-filter:blur(20px) saturate(185%) brightness(1.08);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.07),inset 1px 0 0 rgba(255,255,255,.09),inset -1px 0 0 rgba(255,255,255,.05),0 10px 30px -14px rgba(0,0,0,.55);
+  border:0}
+.top .brand{padding:9px 16px 9px 12px}
+.top .nav{padding:5px 5px 5px 22px}
+.top .nav .btn,.top .menu-btn{height:42px;border-radius:12px!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+.top .btn-ghost,.top .menu-btn{background:rgba(255,255,255,.06)!important;border:0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,255,255,.08)!important;color:var(--fg)!important}
+.top .btn-solid{background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(226,230,240,.88))!important;color:#05070d!important;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(0,0,0,.08),0 4px 14px -6px rgba(0,0,0,.5)!important}
+@media (max-width:720px){.top .nav{padding:5px;gap:6px}.top .brand{padding:8px 14px 8px 10px}}
 /* footer + overflow polish */
 .foot-row nav{flex-wrap:wrap;column-gap:22px;row-gap:0}
 .foot-row a{white-space:nowrap}
