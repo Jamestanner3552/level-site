@@ -463,6 +463,10 @@ h1 .serif{font-size:1.08em;color:#d4d6e8}
 .pg-ribbon span::after{content:"";width:5px;height:5px;border-radius:50%;background:linear-gradient(135deg,#4658ff,#ff5fb8)}
 @keyframes lvribbon{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.top .brand svg,.pg-ribbon div{animation:none}}
+/* header: borderless */
+.top .brand,.top .nav{border:0!important;box-shadow:none!important;background:rgba(255,255,255,.04)}
+.top .btn-ghost,.top .menu-btn{border:0!important;background:rgba(255,255,255,.07)!important}
+@media (max-width:720px){.top .nav{background:none}}
 /* every button: clean press with a soft pink + blue glow */
 .btn,.abtn,.menu-btn{-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.2,.7,.1,1),box-shadow .6s ease,background .3s ease,border-color .3s ease,color .3s ease}
 .btn:active,.abtn:active,.menu-btn:active,.btn.lv-press,.abtn.lv-press,.menu-btn.lv-press{transform:scale(.965);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 22px 2px rgba(123,134,255,.55),0 0 46px 6px rgba(255,95,184,.28)!important}
