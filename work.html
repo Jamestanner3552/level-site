@@ -441,6 +441,14 @@ h1 .serif{font-size:1.08em;color:#d4d6e8}
 .top .brand,.top .nav{border:0!important;box-shadow:none!important;background:rgba(255,255,255,.04)}
 .top .btn-ghost,.top .menu-btn{border:0!important;background:rgba(255,255,255,.07)!important}
 @media (max-width:720px){.top .nav{background:none}}
+/* header: no backgrounds at all, words glow on hover */
+.top .brand,.top .nav,.top .btn-ghost,.top .menu-btn{background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.top .btn-ghost::after,.top .menu-btn::after{display:none}
+.top .btn-ghost,.top .menu-btn{padding:0 14px!important;transform:none!important}
+.top .nav>a:not(.btn-solid),.top .menu-btn,.top .brand{color:rgba(238,240,245,.82)!important;text-shadow:0 1px 12px rgba(5,7,13,.8);transition:color .35s ease,text-shadow .45s ease}
+@media (hover:hover){
+  .top .nav>a:not(.btn-solid):hover,.top .menu-btn:hover,.top .brand:hover{color:#fff!important;text-shadow:0 0 12px rgba(255,255,255,.55),0 0 26px rgba(123,134,255,.55),0 0 44px rgba(255,95,184,.3)}
+}
 /* every button: clean press with a soft pink + blue glow */
 .btn,.abtn,.menu-btn{-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.2,.7,.1,1),box-shadow .6s ease,background .3s ease,border-color .3s ease,color .3s ease}
 .btn:active,.abtn:active,.menu-btn:active,.btn.lv-press,.abtn.lv-press,.menu-btn.lv-press{transform:scale(.965);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 0 22px 2px rgba(123,134,255,.55),0 0 46px 6px rgba(255,95,184,.28)!important}
