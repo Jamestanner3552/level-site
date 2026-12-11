@@ -1,0 +1,74 @@
+/* Phone-only refinements: fewer blocks, tighter rhythm. Nothing here applies above 700px. */
+@media (max-width:700px){
+  /* global rhythm */
+  .sec{padding-block:64px 0}
+  #why,#creatives{margin-top:0;padding-block:56px}
+  .sec-head{margin-bottom:28px;gap:12px}
+  .sec-head h2,.founder h2{font-size:clamp(32px,9.4vw,40px)}
+  .sec-head p{font-size:16px}
+  footer{margin-top:56px}
+  .giant{display:none}
+  .foot-row{padding-block:20px;gap:6px}
+  .foot-row nav{gap:4px 18px;flex-wrap:wrap}
+
+  /* hero */
+  .ahero{min-height:0}
+  .astage{padding:20px 20px 36px}
+  .word{margin:0 0 20px}
+  .alede{font-size:16px;line-height:1.55}
+  .asmall{margin-top:14px}
+  .arc,.awash{opacity:.55}
+
+  /* proof block under the hero */
+  .ashow{padding-top:0}
+  .ashow .facts{display:none}
+  .ph{display:none}
+
+  /* stats: compact two-column rows */
+  #why .sec-head p{display:none}
+  .stats li,.stats li+li{display:grid;grid-template-columns:96px 1fr;column-gap:16px;align-items:start;padding:18px 0}
+  .stats .n{font-size:40px;margin:0;grid-row:1 / span 2}
+  .stats p{font-size:15px;margin:0 0 6px}
+  .stats a{font-size:13px}
+  #why .wrap>p:last-child{display:none}
+
+  /* creatives */
+  .cr{gap:24px}
+  .cr h2{font-size:clamp(30px,8.6vw,38px);margin-bottom:16px}
+  .cr .lead{display:none}
+  .cr ul{gap:14px;margin-bottom:24px}
+  .pipe{display:none}
+
+  /* look around */
+  .go-grid{gap:0;border-top:1px solid var(--line)}
+  .go-grid a{background:none;box-shadow:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:18px 4px}
+  .go-grid a:hover{transform:none}
+  .go-grid h3{font-size:20px;margin:0}
+  .go-grid p{display:none}
+  #more .sec-head p{display:none}
+  #more{padding-top:24px}
+
+  /* founder note */
+  .founder{gap:18px}
+  .founder .note{padding:22px 20px;gap:14px;font-size:16px}
+
+  /* contact */
+  .contact{margin-top:56px;padding:26px 20px}
+  .contact .sub{display:none}
+  .ways{display:none}
+  .reach{margin-top:22px}
+  .reach a{font-size:20px}
+
+  /* inner pages */
+  .pg-ghost,.pg-ribbon{display:none}
+  .p-hero{padding-block:40px 12px}
+  .p-hero p{font-size:16px;margin-top:16px}
+  .p-hero h1{font-size:clamp(38px,11vw,48px)}
+  .p-sec{padding-block:40px 0}
+  .p-sec h2{font-size:clamp(28px,8vw,34px)}
+  .p-sec .sub{font-size:15px;margin-bottom:22px}
+  .pr{padding:20px}
+  .idea .art{min-height:200px}
+  .idea.wide .art,.idea.wide .art canvas{min-height:200px}
+  .ideas{gap:14px}
+}
