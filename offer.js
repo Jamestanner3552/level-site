@@ -24,7 +24,12 @@
       var w=document.createElement('span');w.className='lv-new';w.textContent=neu;
       a.insertBefore(w,n);a.insertBefore(s,w);a.removeChild(n);
     });
-    document.querySelectorAll('.plan .price').forEach(function(p){
+    document.querySelectorAll('.plan').forEach(function(pl){
+    if(pl.querySelector('.tagp'))return;
+    var sp=document.createElement('span');sp.className='tagp lv-spacer';sp.setAttribute('aria-hidden','true');sp.textContent='Recommended';
+    pl.insertBefore(sp,pl.firstChild);
+  });
+  document.querySelectorAll('.plan .price').forEach(function(p){
     var n=p.firstChild;if(!n||n.nodeType!==3)return;
     var d=document.createElement('div');d.className='lv-first';
     d.innerHTML='<b>First month free</b><span>Then '+n.nodeValue.trim()+' a month. Sign up by Dec 19.</span>';
