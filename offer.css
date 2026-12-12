@@ -11,3 +11,7 @@
 .proj .amt s{display:block;opacity:.5;font-weight:500;font-size:.5em;letter-spacing:0;margin:0 0 6px;text-decoration-thickness:2px}
 .amt .lv-new{background:linear-gradient(90deg,#e0479e,#8a6bf5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .proj .amt .lv-new{font-size:.9em}
+
+.lv-first{display:flex;flex-direction:column;gap:2px;margin:6px 0 18px;padding:11px 14px;border-left:3px solid #e0479e;background:linear-gradient(90deg,rgba(224,71,158,.18),rgba(74,92,240,.12))}
+.lv-first b{font-weight:800;font-size:16px;color:#fff;letter-spacing:-.005em}
+.lv-first span{font-size:14px;color:var(--muted,#9aa1b2)}

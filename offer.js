@@ -5,7 +5,7 @@
   var b=document.body;if(!b)return;
   var bar=document.createElement('div');
   bar.className='lv-offer';bar.setAttribute('role','region');bar.setAttribute('aria-label','Limited time offer');
-  bar.innerHTML='<span class="lo-tag">Limited time</span><span><b>20% off</b> any website build. Ends Saturday, Dec 19.</span><span class="lo-cd" id="lo-cd"></span><a href="/pricing.html">See pricing</a>';
+  bar.innerHTML='<span class="lo-tag">Limited time</span><span><b>20% off</b> any build + <b>first month of care free</b>. Ends Sat, Dec 19.</span><span class="lo-cd" id="lo-cd"></span><a href="/pricing.html">See pricing</a>';
   b.insertBefore(bar,b.firstChild);
   function tick(){
     var ms=END-Date.now();if(ms<=0){bar.remove();return}
@@ -24,10 +24,16 @@
       var w=document.createElement('span');w.className='lv-new';w.textContent=neu;
       a.insertBefore(w,n);a.insertBefore(s,w);a.removeChild(n);
     });
+    document.querySelectorAll('.plan .price').forEach(function(p){
+    var n=p.firstChild;if(!n||n.nodeType!==3)return;
+    var d=document.createElement('div');d.className='lv-first';
+    d.innerHTML='<b>First month free</b><span>Then '+n.nodeValue.trim()+' a month. Sign up by Dec 19.</span>';
+    p.parentNode.insertBefore(d,p.nextSibling);
+  });
     var projs=document.querySelector('.projects');
     if(projs){
       var deal=document.createElement('div');deal.className='lv-deal';
-      deal.innerHTML='<p><strong>20% off every build through Saturday, Dec 19.</strong> The prices below are already discounted. Your free look and homepage preview stay free.</p><small>The discount applies when you say go and pay your deposit by Dec 19. Care plans are not included.</small>';
+      deal.innerHTML='<p><strong>20% off every build, plus your first month of care free, through Saturday, Dec 19.</strong> The build prices below are already discounted. Your free look and homepage preview stay free.</p><small>Both apply when you say go and pay your deposit by Dec 19. Your first month of care is free, then it bills monthly like normal.</small>';
       projs.parentNode.insertBefore(deal,projs);
     }
   }
