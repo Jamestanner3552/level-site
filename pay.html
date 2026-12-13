@@ -616,4 +616,39 @@ document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.ta
   targets.forEach(function(t){io.observe(t)});
 })();
 </script>
+<script>
+/* Limited-time deal: 20% off builds, first month of care free (two on Partner). Ends Sat Dec 19, 2026 11:59 PM Pacific, then the page shows regular prices. */
+(function(){
+  var END=Date.UTC(2026,11,20,7,59,59);
+  if(Date.now()>END)return;
+  var L='https://buy.stripe.com/';
+  var dep={
+    'eVq8wOfSWfemgd3anLgA803':['fZu6oGdKOaY68KB1RfgA807','$300','Half of the $600 refresh (was $750).'],
+    '8x26oG9uy5DM7GxbrPgA804':['cNiaEW4ae1nwbWNgM9gA808','$600','Half of the $1,200 refresh (was $1,500).'],
+    'cNibJ036a8PY2mddzXgA805':['00wdR8gX06HQ0e5gM9gA809','$1,000','Half of the $2,000 new or rebuilt site (was $2,500).'],
+    '6oU6oGfSW1nwaSJ1RfgA806':['00w6oG6im1nwgd39jHgA80a','$1,400','Half of the $2,800 larger site (was $3,500).']
+  };
+  var care={
+    'fZucN49uyc2a4uleE1gA800':['bJe3cuayC5DM2md53rgA80b','First month free'],
+    'aFa00i2265DMf8ZanLgA801':['fZucN45eigiqf8Z1RfgA80c','First month free'],
+    '4gM00i7mq3vE5yp1RfgA802':['4gM14m9uy4zI1i98fDgA80d','First 2 months free']
+  };
+  document.querySelectorAll('.dep').forEach(function(row){
+    var a=row.querySelector('a');if(!a)return;
+    var k=(a.getAttribute('href')||'').replace(L,'');var d=dep[k];if(!d)return;
+    a.setAttribute('href',L+d[0]);
+    var amt=row.querySelector('.amt');if(amt)amt.textContent=d[1];
+    var p=row.querySelector('p');if(p)p.textContent=d[2];
+  });
+  document.querySelectorAll('.plan').forEach(function(pl){
+    var a=pl.querySelector('a.btn');if(!a)return;
+    var k=(a.getAttribute('href')||'').replace(L,'');var c=care[k];if(!c)return;
+    a.setAttribute('href',L+c[0]);
+    var pr=pl.querySelector('.price');
+    if(pr){var n=document.createElement('p');n.textContent=c[1]+', then regular price. Ends Dec 19.';n.style.cssText='margin:6px 0 0;font-size:13px;color:#ff7ac4;font-weight:500';pr.parentNode.insertBefore(n,pr.nextSibling)}
+  });
+  var first=document.querySelector('.p-sec .wrap');
+  if(first){var b=document.createElement('p');b.style.cssText='margin:0 0 28px;padding:14px 18px;border:1px solid rgba(255,95,184,.35);border-radius:10px;background:rgba(255,95,184,.06);font-size:15px';b.innerHTML='<strong>Limited-time deal through Sat, Dec 19:</strong> 20% off any build, plus your first month of care free (first two months on Partner). The deposits below already reflect it.';first.insertBefore(b,first.firstChild)}
+})();
+</script>
 </body></html>
