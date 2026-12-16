@@ -72,3 +72,8 @@
   .idea.wide .art,.idea.wide .art canvas{min-height:200px}
   .ideas{gap:14px}
 }
+
+/* Header stays readable over content while scrolling */
+@media (max-width:700px){
+  .top.scrolled{background:linear-gradient(#0a0d14 62%,rgba(10,13,20,0))!important;padding-bottom:14px}
+}
