@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your site details | Level</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0a0d14;--surface:#131824;--line:#2a3244;--fg:#eef0f5;--muted:#9aa1b2;--accent:#e4e7ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:640px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:2rem;line-height:1.1;margin:0 0 8px}
+p.lead{color:var(--muted);margin:0 0 32px}
+fieldset{border:0;border-top:1px solid var(--line);padding:24px 0 8px;margin:0}
+legend{font-weight:600;padding:0 0 12px;float:left;width:100%}
+label{display:block;margin:0 0 16px;font-size:.95rem}
+label span.hint{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+input,textarea,select{width:100%;margin-top:6px;padding:12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit}
+textarea{min-height:90px}
+.check{display:flex;gap:10px;align-items:flex-start}
+.check input{width:auto;margin-top:5px}
+button{margin-top:16px;padding:14px 22px;border:0;border-radius:6px;background:var(--accent);color:#0a0d14;font:600 1rem system-ui;cursor:pointer}
+.hp{position:absolute;left:-9999px}
+</style>
+</head>
+<body>
+<main>
+<h1>Tell us about your business</h1>
+<p class="lead">This takes about 10 minutes. Skip anything you do not know yet and we will follow up. Please do not type passwords here.</p>
+<form name="intake" method="POST" action="/onboarding/thanks.html" data-netlify="true" netlify-honeypot="company_url">
+<input type="hidden" name="form-name" value="intake">
+<p class="hp"><label>Leave empty <input name="company_url"></label></p>
+
+<fieldset><legend>You</legend>
+<label>Business name<input name="business_name" required></label>
+<label>Your name<input name="contact_name" required></label>
+<label>Best email<input type="email" name="email" required></label>
+<label>Phone or text number<input type="tel" name="phone"></label>
+<label>Who approves changes, if not you?<input name="approver"></label>
+</fieldset>
+
+<fieldset><legend>The business</legend>
+<label>What you offer<span class="hint">List your main services, one per line.</span><textarea name="services" required></textarea></label>
+<label>Where you work<span class="hint">Cities, counties or addresses you serve.</span><input name="service_area"></label>
+<label>Hours<input name="hours"></label>
+<label>What should a visitor do first?<select name="main_goal"><option>Call me</option><option>Request a quote</option><option>Book online</option><option>Visit in person</option><option>Buy online</option></select></label>
+<label>Who is your best customer?<textarea name="audience"></textarea></label>
+</fieldset>
+
+<fieldset><legend>Look and feel</legend>
+<label>Three websites you like<span class="hint">Any industry. Paste links.</span><textarea name="inspiration"></textarea></label>
+<label>Brand colors<span class="hint">Hex codes, color names, or "match my logo".</span><input name="colors"></label>
+<label>Anything you do not want<textarea name="avoid"></textarea></label>
+</fieldset>
+
+<fieldset><legend>Your assets</legend>
+<label>Link to a shared folder with your logo and photos<span class="hint">Google Drive, Dropbox or iCloud. Set it so anyone with the link can view.</span><input type="url" name="assets_link"></label>
+<label>Links to your real reviews<span class="hint">Google, Yelp or Facebook pages. We only use reviews that are really yours.</span><textarea name="reviews_links"></textarea></label>
+<label class="check"><input type="checkbox" name="rights" value="yes" required><span>I own, or have permission to use, the photos, logo and text I am sending.</span></label>
+</fieldset>
+
+<fieldset><legend>Domain and accounts</legend>
+<label>Do you own a domain now?<select name="has_domain"><option>Yes</option><option>No, I need one</option><option>Not sure</option></select></label>
+<label>Domain name and where it is registered<span class="hint">Example: example.com at GoDaddy. Do not send your password. We will ask you to add us as a delegate or share DNS changes.</span><input name="domain_info"></label>
+<label>Where do customer messages go?<span class="hint">The email that should receive quote requests.</span><input type="email" name="form_email"></label>
+<label>Do you take payments online?<select name="payments"><option>No</option><option>Yes, Stripe</option><option>Yes, Square</option><option>Yes, PayPal</option><option>Yes, something else</option></select></label>
+</fieldset>
+
+<button type="submit">Send to Level</button>
+</form>
+</main>
+</body>
+</html>
