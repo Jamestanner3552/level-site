@@ -23,7 +23,7 @@ const SITE = {
   "tagline": "Website redesigns for businesses everywhere",
   "phone": "805-396-8084",
   "phoneLabel": "(805) 396-8084",
-  "email": "levelsitesco@gmail.com",
+  "email": "tanner@getlevelsites.com",
   "navy": "#0a0d14",
   "accent": "#9fb0d6",
   "accentInk": "#0a0d14",
