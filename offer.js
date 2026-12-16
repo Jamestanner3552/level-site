@@ -1,11 +1,11 @@
-/* Limited-time offer: 20% off any build, ends Sat Dec 19, 2026 11:59 PM Pacific. Removes itself after the deadline. */
+/* Limited-time offer: 20% off any build, ends Sun Dec 27, 2026 11:59 PM Pacific. Removes itself after the deadline. */
 (function(){
-  var END=Date.UTC(2026,11,20,7,59,59); // Dec 19 23:59:59 PST
+  var END=Date.UTC(2026,11,28,7,59,59); // Dec 27 23:59:59 PST
   if(Date.now()>END)return;
   var b=document.body;if(!b)return;
   var bar=document.createElement('div');
   bar.className='lv-offer';bar.setAttribute('role','region');bar.setAttribute('aria-label','Limited time offer');
-  bar.innerHTML='<span class="lo-tag">Limited time</span><span><b>20% off</b> <span class="lo-x">any build </span>+ <b>first month <span class="lo-x">of care </span>free</b><span class="lo-x"> (2 months on Partner)</span>. Ends Dec 19.</span><span class="lo-cd" id="lo-cd"></span><a href="/pricing.html">See pricing</a>';
+  bar.innerHTML='<span class="lo-tag">Limited time</span><span><b>20% off</b> <span class="lo-x">any build </span>+ <b>first month <span class="lo-x">of care </span>free</b><span class="lo-x"> (2 months on Partner)</span>. Ends Dec 27.</span><span class="lo-cd" id="lo-cd"></span><a href="/pricing.html">See pricing</a>';
   b.insertBefore(bar,b.firstChild);
   function tick(){
     var ms=END-Date.now();if(ms<=0){bar.remove();return}
@@ -28,13 +28,13 @@
     var n=p.firstChild;if(!n||n.nodeType!==3)return;
     var d=document.createElement('div');d.className='lv-first';
     var two=/partner/i.test((p.parentNode.querySelector('h3')||{}).textContent||'');
-    d.innerHTML='<b>'+(two?'First 2 months free':'First month free')+'</b><span>Then '+n.nodeValue.trim()+'/mo. Ends Dec 19.</span>';
+    d.innerHTML='<b>'+(two?'First 2 months free':'First month free')+'</b><span>Then '+n.nodeValue.trim()+'/mo. Ends Dec 27.</span>';
     p.parentNode.insertBefore(d,p.nextSibling);
   });
     var projs=document.querySelector('.projects');
     if(projs){
       var deal=document.createElement('div');deal.className='lv-deal';
-      deal.innerHTML='<p><strong>20% off every build, plus your first month of care free (first two months on Partner), through Saturday, Dec 19.</strong> The build prices below are already discounted. Your free look and homepage preview stay free.</p><small>Both apply when you say go and pay your deposit by Dec 19. Your first month of care is free (first two months on the Partner plan), then it bills monthly like normal.</small>';
+      deal.innerHTML='<p><strong>20% off every build, plus your first month of care free (first two months on Partner), through Sunday, Dec 27.</strong> The build prices below are already discounted. Your free look and homepage preview stay free.</p><small>Both apply when you say go and pay your deposit by Dec 27. Your first month of care is free (first two months on the Partner plan), then it bills monthly like normal.</small>';
       projs.parentNode.insertBefore(deal,projs);
     }
   }

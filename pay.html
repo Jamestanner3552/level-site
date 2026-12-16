@@ -619,9 +619,9 @@ document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.ta
 })();
 </script>
 <script>
-/* Limited-time deal: 20% off builds, first month of care free (two on Partner). Ends Sat Dec 19, 2026 11:59 PM Pacific, then the page shows regular prices. */
+/* Limited-time deal: 20% off builds, first month of care free (two on Partner). Ends Sun Dec 27, 2026 11:59 PM Pacific, then the page shows regular prices. */
 (function(){
-  var END=Date.UTC(2026,11,20,7,59,59);
+  var END=Date.UTC(2026,11,28,7,59,59);
   if(Date.now()>END)return;
   var L='https://buy.stripe.com/';
   var dep={
@@ -647,10 +647,10 @@ document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.ta
     var k=(a.getAttribute('href')||'').replace(L,'');var c=care[k];if(!c)return;
     a.setAttribute('href',L+c[0]);
     var pr=pl.querySelector('.price');
-    if(pr){var n=document.createElement('p');n.textContent=c[1]+', then regular price. Ends Dec 19.';n.style.cssText='margin:6px 0 0;font-size:13px;color:#ff7ac4;font-weight:500';pr.parentNode.insertBefore(n,pr.nextSibling)}
+    if(pr){var n=document.createElement('p');n.textContent=c[1]+', then regular price. Ends Dec 27.';n.style.cssText='margin:6px 0 0;font-size:13px;color:#ff7ac4;font-weight:500';pr.parentNode.insertBefore(n,pr.nextSibling)}
   });
   var first=document.querySelector('.p-sec .wrap');
-  if(first){var b=document.createElement('p');b.style.cssText='margin:0 0 28px;padding:14px 18px;border:1px solid rgba(255,95,184,.35);border-radius:10px;background:rgba(255,95,184,.06);font-size:15px';b.innerHTML='<strong>Limited-time deal through Sat, Dec 19:</strong> 20% off any build, plus your first month of care free (first two months on Partner). The deposits below already reflect it.';first.insertBefore(b,first.firstChild)}
+  if(first){var b=document.createElement('p');b.style.cssText='margin:0 0 28px;padding:14px 18px;border:1px solid rgba(255,95,184,.35);border-radius:10px;background:rgba(255,95,184,.06);font-size:15px';b.innerHTML='<strong>Limited-time deal through Sun, Dec 27:</strong> 20% off any build, plus your first month of care free (first two months on Partner). The deposits below already reflect it.';first.insertBefore(b,first.firstChild)}
 })();
 </script>
 </body></html>
