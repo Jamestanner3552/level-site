@@ -613,19 +613,12 @@ h1 .serif{font-size:1.08em;color:#d4d6e8}
 .lv-glow::before{left:-15vw;background:radial-gradient(closest-side,rgba(70,88,255,.42),rgba(70,88,255,.16) 55%,rgba(70,88,255,0))}
 .lv-glow::after{right:-15vw;background:radial-gradient(closest-side,rgba(255,95,184,.34),rgba(255,95,184,.12) 55%,rgba(255,95,184,0))}
 @media (max-width:720px){.lv-glow::before,.lv-glow::after{width:130vw;height:70vh;filter:blur(60px)}.lv-glow::before{left:-55vw}.lv-glow::after{right:-55vw}}
-
-/* dot-wave hero: quiet field of dots that swells like a slow tide; click shifts the pattern */
-.adots{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none;display:block;
-  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 72%,transparent 100%)}
-.ahero{cursor:default}
-.agrid,.arc{display:none!important}
-.awash{top:30%!important;opacity:.7}
-/* logo far left, nav far right on the home page */
-.top .wrap{max-width:none!important;width:100%;padding-inline:clamp(20px,3.2vw,48px)!important}
 </style>
 <script>try{if(sessionStorage.getItem("lvpt"))document.documentElement.classList.add("pt-in")}catch(e){}</script>
 <link rel="stylesheet" href="mobile.css">
 <link rel="stylesheet" href="offer.css">
+<style>.arc,.awash,.agrid{display:none!important}#ribbon{-webkit-mask-image:linear-gradient(#000 78%,transparent 97%);mask-image:linear-gradient(#000 78%,transparent 97%);position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}.ahero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 45% at 50% 52%,rgba(10,13,20,.55),transparent 78%)}.alede,.asmall{display:none!important}.asplit{grid-template-columns:1fr!important;gap:26px!important;justify-items:center;text-align:center}.ahero h1{max-width:none!important;font-size:clamp(28px,4.2vw,54px)!important}.ahero h1 .dim{display:inline}.actas{margin-top:0!important}.ahero h1 .dim::before,.ahero h1 .dim::after{display:none!important}.abtn{white-space:nowrap}.top .wrap{max-width:none!important;width:100%;padding-inline:clamp(12px,1.4vw,22px)!important;display:flex;justify-content:space-between;align-items:center}.top .nav{margin-left:auto}.abtn::after{display:none!important}.actas::before,.actas::after,.aside::before,.aside::after{display:none!important}@media(max-width:480px){.abtn{min-width:0;padding:0 20px}}.ahero{cursor:pointer}.ahero a,.ahero button{cursor:pointer}</style>
+
 <script src="offer.js" defer></script>
 </head>
 <body>
@@ -642,7 +635,8 @@ h1 .serif{font-size:1.08em;color:#d4d6e8}
 
 <main>
   <section class="ahero">
-    <canvas class="adots" id="adots" aria-hidden="true"></canvas>
+    <canvas id="ribbon" aria-hidden="true"></canvas>
+    <div class="arc" aria-hidden="true"><i></i><i></i><i></i></div>
     <div class="awash" aria-hidden="true"></div>
     <div class="astage">
       <div class="word" aria-label="Level"><span aria-hidden="true">L</span><span aria-hidden="true">E</span><span aria-hidden="true">V</span><span aria-hidden="true">E</span><span aria-hidden="true">L</span></div>
@@ -1066,49 +1060,51 @@ document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.ta
 </script>
 <script>
 (function(){
-  var cv=document.getElementById("adots");if(!cv)return;
-  var hero=cv.parentNode,ctx=cv.getContext("2d");
-  var still=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var W=0,H=0,dpr=1,gap=28,cols=0,rows=0,vis=true,raf=0,t0=performance.now();
-  /* pattern presets: [x freq, y freq, drift speed, tilt]; a click eases to the next one */
-  var P=[[.0065,.011,.00055,.35],[.0105,.0062,-.0005,-.25],[.0052,.0145,.00045,.6],[.0088,.0088,-.00062,.1]];
-  var cur=P[0].slice(),tgt=0,from=P[0].slice(),k=1,ph=0;
-  function size(){
-    dpr=Math.min(window.devicePixelRatio||1,2);
-    W=hero.clientWidth;H=hero.clientHeight;
-    cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
-    gap=W<720?22:28;cols=Math.ceil(W/gap)+2;rows=Math.ceil(H/gap)+2;
-  }
-  function frame(now){
-    raf=0;var dt=now-t0;t0=now;ph+=dt*cur[2];
-    if(k<1){k=Math.min(1,k+dt/1700);var e=k*k*(3-2*k);for(var i=0;i<4;i++)cur[i]=from[i]+(P[tgt][i]-from[i])*e}
-    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
-    var fx=cur[0],fy=cur[1],tilt=cur[3];
-    for(var r=0;r<rows;r++){
-      for(var c=0;c<cols;c++){
-        var x=c*gap-gap/2+(r%2?gap/2:0),y0=r*gap-gap/2;
-        var w=Math.sin(x*fx+y0*fy*tilt+ph*6)*.55+Math.sin(y0*fy-x*fx*.5+ph*4.2)*.45;   /* -1..1 */
-        var y=y0+w*14;
-        var u=(w+1)/2;
-        var nx=x/W;
-        /* blue on the left, pink on the right, soft violet between */
-        var R=Math.round(70+nx*185),G=Math.round(88+nx*7-(nx>.5?0:0)),B=Math.round(255-nx*71);
-        ctx.fillStyle="rgba("+R+","+G+","+B+","+(.07+u*.55).toFixed(3)+")";
-        ctx.beginPath();ctx.arc(x,y,.8+u*1.9,0,6.2832);ctx.fill();
-      }
+var cv=document.getElementById('ribbon');if(!cv)return;var ctx=cv.getContext('2d');
+var W,H,D;
+function size(){D=Math.min(devicePixelRatio||1,2);var r=cv.parentElement.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*D;cv.height=H*D;ctx.setTransform(D,0,0,D,0,0)}
+addEventListener('resize',size);size();
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var NX=170,NZ=64,PINK=[224,71,158],BLUE=[74,92,240],WHITE=[255,236,246];
+var mix=function(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]};
+var sm=function(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+var ZN=0.9,ZF=4.6,PH=0,FQ=1,tPH=0,tFQ=1,rip=[],vis=true,raf=0;
+function hgt(x,z,t){x*=FQ;return 0.2*Math.sin(x*1.3+t*0.55+z*1.1+PH)+0.11*Math.sin(x*2.7-t*0.45+z*2.3-PH*0.7)+0.07*Math.sin(z*4.2-t*0.7+x*0.6+PH*0.5)}
+var hero=cv.parentElement;
+hero.addEventListener('pointerdown',function(e){if(e.target.closest('a,button,header,.mm'))return;var b=cv.getBoundingClientRect();rip.push({x:e.clientX-b.left,y:e.clientY-b.top,t:performance.now()/1000});if(rip.length>5)rip.shift();tPH+=0.5+Math.random()*0.8;tFQ=0.92+Math.random()*0.18});
+function frame(ms){
+  raf=0;var t=reduce?6:ms/1000;
+  ctx.globalCompositeOperation='source-over';ctx.clearRect(0,0,W,H);
+  ctx.globalCompositeOperation='lighter';
+  PH+=(tPH-PH)*0.012;FQ+=(tFQ-FQ)*0.012;var nowS=performance.now()/1000;while(rip.length&&nowS-rip[0].t>7)rip.shift();
+  var f=Math.max(W*0.55,H*0.6),hy=H*(W<720?0.6:0.34),camY=1.15;
+  var xr=(W/2)*ZF/f*1.08;
+  for(var k=NZ-1;k>=0;k--){
+    var zz=k/(NZ-1),Z=ZN+Math.pow(zz,1.35)*(ZF-ZN);
+    var far=sm(1,0.55,zz),nearFade=sm(0,0.06,zz);
+    for(var i=0;i<NX;i++){
+      var u=i/(NX-1),x=(u*2-1)*xr*(0.35+0.65*Z/ZF);
+      var y=hgt(x,Z,t);
+      var e=0.02,sl=(hgt(x+e,Z,t)-hgt(x-e,Z,t))/(2*e),sz=(hgt(x,Z+e,t)-hgt(x,Z-e,t))/(2*e);
+      var sx=W/2+x/Z*f,sy=hy+(camY-y)/Z*f*0.5,rb=0;
+      for(var q=0;q<rip.length;q++){var R=rip[q],age=nowS-R.t,dx=sx-R.x,dy=(sy-R.y)*1.6,g=Math.exp(-(dx*dx+dy*dy)/(2*190*190)),ee=Math.min(age/1.4,1),env=ee*ee*(3-2*ee)*Math.exp(-Math.max(0,age-1.2)*0.5),kk=g*env;if(kk>0.005){sy-=16*kk;rb+=kk*0.25}}
+      if(sx<-8||sx>W+8)continue;
+      var light=Math.max(0,0.5+0.5*(-sz*1.1+sl*0.35));
+      var crest=sm(-0.1,0.4,y);
+      var al=(0.3+0.9*Math.pow(light,1.5)*(0.5+0.8*crest))*(0.25+0.75*far)*nearFade*(0.6+0.4*sm(0,0.5,Math.min(u,1-u)*2));
+      if(al<0.03)continue;
+      var r=(1+Math.min(rb,1)*0.15)*Math.max(0.5,(0.9+1.4*(ZN/Z)*1.6)*(0.7+0.6*light)*Math.min(1.2,W/900+0.55));
+      var c=mix(PINK,BLUE,sm(0.0,1.0,u*0.9+0.1*Math.sin(t*0.3+zz*3)));
+      c=mix(c,WHITE,Math.pow(light,5)*crest*0.7);
+      ctx.fillStyle='rgba('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+','+Math.min(1,(al+rb*0.05)*1.05)+')';
+      ctx.beginPath();ctx.arc(sx,sy,r,0,6.2832);ctx.fill();
     }
-    if(!still&&vis)raf=requestAnimationFrame(frame);
   }
-  function start(){if(!raf)raf=requestAnimationFrame(function(n){t0=n;frame(n)})}
-  size();
-  if(still){ph=1.2;frame(performance.now())}else start();
-  addEventListener("resize",function(){size();if(still)frame(performance.now())});
-  if("IntersectionObserver" in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis&&!still)start()}).observe(hero);
-  /* a click or tap gently steers the wave into a new pattern */
-  hero.addEventListener("pointerdown",function(ev){
-    if(ev.target.closest("a,button"))return;
-    from=cur.slice();tgt=(tgt+1)%P.length;k=0;if(still){cur=P[tgt].slice();frame(performance.now())}
-  });
+  if(!reduce&&vis)raf=requestAnimationFrame(frame);
+}
+function go(){if(!raf)raf=requestAnimationFrame(frame)}
+go();
+if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis&&!reduce)go()}).observe(hero);
 })();
 </script>
 </body>
