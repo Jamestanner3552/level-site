@@ -491,6 +491,25 @@ h1 .serif{font-size:1.08em;color:#d4d6e8}
 <link rel="stylesheet" href="mobile.css">
 <link rel="stylesheet" href="offer.css">
 <script src="offer.js" defer></script>
+<style>
+.idea .art:has(.nf-dash,.nf-chat,.nf-ba,.nf-phone){aspect-ratio:auto;min-height:340px;padding:32px 0}
+.nf-chat{grid-template-columns:minmax(0,1fr)}
+.nf-dash{width:min(82%,340px);display:grid;gap:6px;justify-items:start;background:#0a0d14;border:1px solid var(--line-2);border-radius:14px;padding:18px 18px 14px}
+.nf-dash small{color:var(--faint);font-size:13px}.nf-big{font:700 44px/1 var(--display);letter-spacing:-.03em}.nf-d{color:var(--muted);font-size:13.5px}
+.nf-dash svg{width:100%;height:auto;margin:6px 0}.nf-dash .pills{justify-content:flex-start}.nf-dash .pills button{padding:8px 12px;font-size:13px}
+.nf-chat{width:min(82%,360px);display:grid;gap:10px}.nf-q{display:flex;flex-wrap:wrap;gap:6px}.nf-q button{font:500 12.5px/1 var(--body);color:var(--fg);background:transparent;border:1px solid var(--line-2);border-radius:10px;padding:8px 11px;cursor:pointer}.nf-q button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.nf-bub{font-size:14px;line-height:1.45;padding:10px 13px;border-radius:12px;max-width:88%}.nf-me{justify-self:end;background:#1d2540;color:var(--fg)}.nf-bot{background:#0a0d14;border:1px solid var(--line-2);color:var(--muted)}
+.nf-ba{position:relative;width:min(84%,380px);aspect-ratio:16/10;border-radius:10px;overflow:hidden;border:1px solid var(--line-2);background:#0a0d14}
+.nf-old,.nf-new{position:absolute;inset:0;padding:16px;display:grid;align-content:center;gap:8px}.nf-old{background:#d9d4c8;color:#555}.nf-old i{display:block;height:7px;border-radius:2px;background:#b9b3a4}.nf-old i:nth-child(2){width:70%}.nf-old i:nth-child(3){width:45%}
+.nf-new{background:linear-gradient(135deg,#1b2a6b,#0d1235);color:#fff;clip-path:inset(0 0 0 var(--p))}.nf-new b{font:700 20px/1.05 var(--display);max-width:9em}.nf-new u{justify-self:start;text-decoration:none;font:600 12px/1 var(--body);background:#e24b3a;padding:8px 12px;border-radius:6px}
+.nf-ba span{position:absolute;top:8px;font:600 11px/1 var(--body);padding:5px 8px;border-radius:6px;background:rgba(10,13,20,.7);color:#fff}.nf-old span{left:8px}.nf-new span{right:8px}
+.nf-ba::after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;pointer-events:none}
+.nf-ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.nf-phone{width:150px;height:200px;border:5px solid #040608;border-radius:20px;background:#fff;overflow:hidden;display:grid;grid-template-rows:1fr auto;box-shadow:0 24px 50px -20px rgba(0,0,0,.7)}
+.nf-scr{padding:14px 12px;display:grid;align-content:start;gap:7px;color:#161a2e}.nf-scr b{font:700 13px/1.1 var(--display)}.nf-scr i{display:block;height:6px;border-radius:3px;background:#d6d1c4}.nf-scr i.s{width:60%}
+.nf-bar{display:flex;gap:5px;padding:8px;background:#161a2e}.nf-bar u{flex:1;text-align:center;text-decoration:none;font:600 10px/1 var(--body);color:#161a2e;background:#fff;border-radius:6px;padding:8px 0}.nf-bar u:last-child{background:#e24b3a;color:#fff}
+.idea .art>div.nf-dash{width:min(82%,340px)!important;justify-items:start!important}.idea .art>div.nf-chat{width:min(82%,360px)!important;justify-items:stretch!important}.idea .art>div.nf-ba{width:min(84%,380px)!important;display:block!important}.idea .art>div.nf-phone{width:150px!important;display:grid!important;justify-items:stretch!important}
+</style>
 </head>
 <body>
 <div class="lv-glow" aria-hidden="true"></div>
@@ -560,6 +579,38 @@ h1 .serif{font-size:1.08em;color:#d4d6e8}
             </div>
           </div>
           <div class="tx"><span class="tag">For shops with strong word of mouth</span><h3>Your best reviews, always moving</h3><p>Real reviews from Google and Angi drift across the page, so new visitors see proof before they scroll to your phone number.</p></div>
+        </article>
+
+        <article class="idea">
+          <div class="art"><div class="nf-dash" aria-label="Sample owner dashboard">
+            <small>This week</small><b class="nf-big" id="nf-big">$6,290</b><span class="nf-d">up $840 from last week</span>
+            <svg viewBox="0 0 240 70" role="img" aria-label="Daily revenue, this week against last week"><polyline points="0,52 40,46 80,50 120,34 160,38 200,48 240,44" fill="none" stroke="#3a4358" stroke-width="2" stroke-dasharray="3 4"/><polyline id="nf-line" points="0,44 40,36 80,42 120,20 160,24 200,38 240,30" fill="none" stroke="#e4e7ee" stroke-width="2.5" stroke-linejoin="round"/><circle cx="240" cy="30" r="4" fill="#ff5fb8"/></svg>
+            <div class="pills" id="nf-pills"><button data-v="$6,290" data-d="up $840 from last week" aria-pressed="true">Week</button><button data-v="$1,350" data-d="best day this week" aria-pressed="false">Best day</button><button data-v="18 jobs" data-d="$349 average" aria-pressed="false">Jobs</button></div>
+          </div></div>
+          <div class="tx"><span class="tag">For owners who want numbers without a spreadsheet</span><h3>Your week on one screen</h3><p>A private page for you, not your customers: one big number, a line against last week, today's jobs and what needs a reply. Sample figures shown. See the full dashboards on the work page.</p></div>
+        </article>
+
+        <article class="idea">
+          <div class="art"><div class="nf-chat">
+            <div class="nf-q" id="nf-q"><button data-a="We cover Ventura, Oxnard, Camarillo and Santa Barbara. Send your address and we will confirm.">Do you come to my area?</button><button data-a="Most visits are booked within two days. Tell us what is going on and we will give you a time.">How soon can you come?</button><button data-a="We quote after a look at the job so the number is real. A first call is free.">What does it cost?</button></div>
+            <div class="nf-bub nf-me" id="nf-me">Do you come to my area?</div>
+            <div class="nf-bub nf-bot" id="nf-bot">We cover Ventura, Oxnard, Camarillo and Santa Barbara. Send your address and we will confirm.</div>
+          </div></div>
+          <div class="tx"><span class="tag">For shops that miss calls while on a job</span><h3>A front desk that answers at 2 a.m.</h3><p>A chat that answers the questions you get every week, in your words, and hands the customer to a real request form when they are ready. Sample answers shown. We are building one for a local electrician now.</p></div>
+        </article>
+
+        <article class="idea">
+          <div class="art"><div class="nf-ba" id="nf-ba" style="--p:50%">
+            <div class="nf-old"><i></i><i></i><i></i><span>Before</span></div>
+            <div class="nf-new"><b>Licensed roofers in Ventura</b><u>Get a free estimate</u><span>After</span></div>
+            <input type="range" min="5" max="95" value="50" aria-label="Slide between before and after">
+          </div></div>
+          <div class="tx"><span class="tag">How every project starts</span><h3>See the new version before you pay</h3><p>We rebuild your homepage first, free. You drag between your old site and the new one, then decide. Drawn here as a sketch; real previews use your real logo, photos and reviews.</p></div>
+        </article>
+
+        <article class="idea">
+          <div class="art"><div class="nf-phone"><div class="nf-scr"><b>Ventura Roofing</b><i></i><i class="s"></i><i></i></div><div class="nf-bar"><u>Call</u><u>Text</u><u>Get a quote</u></div></div></div>
+          <div class="tx"><span class="tag">Included on phone sites</span><h3>One thumb from a phone call</h3><p>A slim bar stays at the bottom of the phone screen with Call, Text and Get a quote. Most local searches happen on a phone, so reaching you never takes a scroll.</p></div>
         </article>
 
         <article class="idea wide">
@@ -825,6 +876,13 @@ document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.ta
   var fall=document.querySelector('.sig-fall');if(fall){function drop(){fall.classList.remove('go');void fall.offsetWidth;fall.classList.add('go')}
     fall.addEventListener('click',drop);new IntersectionObserver(function(es,o){if(es[0].isIntersecting){drop();o.disconnect()}},{threshold:.5}).observe(fall)}
   var bt=document.querySelector('.sig-btns');if(bt){bt.querySelector('button').addEventListener('click',function(){bt.classList.add('done');setTimeout(function(){bt.classList.remove('done')},2200)})}
+})();
+</script>
+<script>
+(function(){
+var p=document.getElementById('nf-pills');if(p)p.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(p.children,function(x){x.setAttribute('aria-pressed',x===b)});document.getElementById('nf-big').textContent=b.dataset.v;document.querySelector('.nf-d').textContent=b.dataset.d});
+var q=document.getElementById('nf-q');if(q){q.firstElementChild.setAttribute('aria-pressed','true');q.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(q.children,function(x){x.setAttribute('aria-pressed',x===b)});document.getElementById('nf-me').textContent=b.textContent;document.getElementById('nf-bot').textContent=b.dataset.a})}
+var ba=document.getElementById('nf-ba');if(ba)ba.querySelector('input').addEventListener('input',function(e){ba.style.setProperty('--p',e.target.value+'%')});
 })();
 </script>
 </body>
