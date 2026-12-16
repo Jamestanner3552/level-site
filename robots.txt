@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /pay.html
 Disallow: /concepts/
+Disallow: /onboarding/
 
 Sitemap: https://getlevelsites.com/sitemap.xml

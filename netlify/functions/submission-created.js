@@ -39,6 +39,41 @@ const SITE = {
     "best_time": "Best days or times"
   },
   "forms": {
+    "intake": {
+      "title": "New client onboarding form",
+      "name": "contact_name",
+      "headline": "business_name",
+      "place": "service_area",
+      "order": [
+        "business_name",
+        "contact_name",
+        "email",
+        "phone",
+        "approver",
+        "services",
+        "service_area",
+        "hours",
+        "main_goal"
+      ],
+      "youLabels": {
+        "business_name": "Your business",
+        "contact_name": "Your name",
+        "services": "What you offer",
+        "service_area": "Where you work",
+        "main_goal": "First action for visitors"
+      },
+      "confirm": {
+        "subject": "We got your onboarding form",
+        "headline": "thanks, we have it.",
+        "lead": "We will go through what you sent and follow up on anything that is missing. Nothing else is needed from you right now.",
+        "steps": [
+          ["We read your answers", "We review everything you shared about the business."],
+          ["We follow up", "A quick message with any questions, usually within one business day."],
+          ["We start building", "Your first draft is based on what you told us."]
+        ],
+        "urgent": "Want to talk sooner? Text (805) 396-8084."
+      }
+    },
     "*": {
       "title": "New website inquiry",
       "headline": "business",
