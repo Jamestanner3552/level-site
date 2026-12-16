@@ -1,9 +1,9 @@
-.lv-offer{position:relative;z-index:40;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 18px;padding:11px 20px;background:linear-gradient(90deg,#e0479e,#7a5af0 55%,#4a5cf0);color:#fff;font:500 15px/1.3 Inter,system-ui,sans-serif;letter-spacing:-.005em;text-align:center}
-.lv-offer .lo-tag{font-weight:800;font-size:12px;letter-spacing:.22em;text-transform:uppercase;background:#0a0d14;color:#fff;padding:5px 10px}
-.lv-offer b{font-weight:800}
+.lv-offer{position:relative;z-index:40;display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:12px;padding:7px 16px;background:linear-gradient(90deg,#e0479e,#7a5af0 55%,#4a5cf0);color:#fff;font:500 13px/1.3 Inter,system-ui,sans-serif;letter-spacing:-.005em;text-align:center}
+.lv-offer .lo-tag{font-weight:700;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:rgba(10,13,20,.55);color:#fff;padding:4px 8px;border-radius:4px;white-space:nowrap}
+.lv-offer b{font-weight:700}
 .lv-offer .lo-cd{font-variant-numeric:tabular-nums;opacity:.92}
 .lv-offer a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-@media (max-width:560px){.lv-offer{font-size:13.5px;padding:10px 14px;gap:4px 12px}.lv-offer .lo-tag{font-size:11px}}
+@media (max-width:700px){.lv-offer{font-size:12px;padding:6px 12px;gap:8px}.lv-offer .lo-tag,.lv-offer .lo-cd,.lv-offer .lo-x{display:none}.lv-offer a{white-space:nowrap}}
 .lv-deal{margin:0 0 28px;padding:22px 26px;border:1px solid rgba(255,255,255,.18);background:linear-gradient(90deg,rgba(224,71,158,.16),rgba(74,92,240,.16))}
 .lv-deal strong{font-weight:800}
 .lv-deal p{margin:0;color:var(--text,#e4e7ee);font-size:17px;line-height:1.5}

@@ -5,7 +5,7 @@
   var b=document.body;if(!b)return;
   var bar=document.createElement('div');
   bar.className='lv-offer';bar.setAttribute('role','region');bar.setAttribute('aria-label','Limited time offer');
-  bar.innerHTML='<span class="lo-tag">Limited time</span><span><b>20% off</b> any build + <b>first month of care free</b> (2 months on Partner). Ends Sat, Dec 19.</span><span class="lo-cd" id="lo-cd"></span><a href="/pricing.html">See pricing</a>';
+  bar.innerHTML='<span class="lo-tag">Limited time</span><span><b>20% off</b> <span class="lo-x">any build </span>+ <b>first month <span class="lo-x">of care </span>free</b><span class="lo-x"> (2 months on Partner)</span>. Ends Dec 19.</span><span class="lo-cd" id="lo-cd"></span><a href="/pricing.html">See pricing</a>';
   b.insertBefore(bar,b.firstChild);
   function tick(){
     var ms=END-Date.now();if(ms<=0){bar.remove();return}
