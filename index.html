@@ -161,10 +161,8 @@ p{margin:0}
 
 
 /* ---------- depth: banded sections, ambient light, raised surfaces ---------- */
-#why,#creatives{position:relative;margin-top:clamp(110px,14vw,180px);padding-block:clamp(72px,9vw,120px);background:linear-gradient(180deg,var(--bg-2),var(--bg) 92%);border-top:1px solid var(--line)}
-#why::before,#creatives::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(190,205,240,.35) 50%,transparent)}
-#creatives{margin-top:0;border-top:1px solid var(--line)}
-#why::after,#creatives::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(50% 60% at 85% 0%,var(--glow),transparent 70%)}
+#why,#creatives{position:relative;margin-top:clamp(110px,14vw,180px);padding-block:0;background:none;border:0}
+#creatives{margin-top:clamp(90px,11vw,150px)}
 #why>.wrap,#creatives>.wrap{position:relative;z-index:1}
 #more{padding-top:clamp(90px,11vw,140px)}
 .go-grid a{background:linear-gradient(180deg,#161c2a,var(--surface));box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -24px rgba(0,0,0,.7);transition:border-color .25s,transform .35s var(--ease)}
