@@ -5,6 +5,18 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+# the old Studio page now lives on the Work page
+[[redirects]]
+  from = "/ideas"
+  to = "/work.html#features"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/ideas.html"
+  to = "/work.html#features"
+  status = 301
+  force = true
+
 # keep source and config files out of the public site
 [[redirects]]
   from = "/netlify/*"
